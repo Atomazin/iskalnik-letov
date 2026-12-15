@@ -16,12 +16,15 @@ import {
   ArrowRight,
   Briefcase,
   Play,
+  Clock,
   X
 } from 'lucide-react';
 import {
   ORIGIN_AIRPORTS,
   TRAVEL_VIBES,
-  formatShortDateSi
+  ALL_MONTHS_KEY,
+  formatShortDateSi,
+  formatDurationMinutes
 } from '../data/flightEngine';
 import EditorialFlightMap from '../components/EditorialFlightMap';
 
@@ -35,6 +38,7 @@ function PerforatedEditorialCard({
 }) {
   const isBargain =
     flight.dealStats.tier === 'exceptional' || flight.dealStats.tier === 'good';
+  const savingAbs = Math.abs(flight.dealStats.diffPct);
 
   return (
     <article
@@ -51,25 +55,31 @@ function PerforatedEditorialCard({
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#18130E]/85 via-[#18130E]/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#18130E]/88 via-[#18130E]/22 to-transparent" />
 
-          {/* Zgornji znački */}
+          {/* Zgornji znački (Prihranek + V ŽIVO + Srček) */}
           <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-            <span
-              className={`px-3 py-1 rounded-full text-[11px] font-bold tracking-wide backdrop-blur-md ${
-                flight.dealStats.tier === 'exceptional'
-                  ? 'bg-[#1E5E4B]/95 text-white'
-                  : isBargain
-                  ? 'bg-[#FFFDF9]/95 text-[#1E5E4B]'
-                  : 'bg-[#18130E]/70 text-[#F7F2E8]'
-              }`}
-            >
-              {flight.dealStats.label} •{' '}
-              {flight.dealStats.diffPct > 0
-                ? `+${flight.dealStats.diffPct}`
-                : flight.dealStats.diffPct}{' '}
-              %
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span
+                className={`px-3 py-1 rounded-full text-[11px] font-bold tracking-wide backdrop-blur-md ${
+                  flight.dealStats.diffPct <= -15
+                    ? 'bg-[#1E5E4B]/95 text-white'
+                    : isBargain
+                    ? 'bg-[#FFFDF9]/95 text-[#1E5E4B]'
+                    : 'bg-[#18130E]/75 text-[#F7F2E8]'
+                }`}
+              >
+                {flight.dealStats.diffPct < 0
+                  ? `${savingAbs} % manj kot povprečje`
+                  : flight.dealStats.label}
+              </span>
+
+              {flight.isLivePrice && (
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/90 text-white backdrop-blur-md">
+                  V živo
+                </span>
+              )}
+            </div>
 
             <button
               type="button"
@@ -77,7 +87,7 @@ function PerforatedEditorialCard({
                 e.stopPropagation();
                 onToggleSave(flight);
               }}
-              className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition ${
+              className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition shrink-0 ${
                 isSaved
                   ? 'bg-[#C85A32] text-white shadow-md'
                   : 'bg-[#FFFDF9]/85 text-[#2C241D] hover:bg-white'
@@ -109,24 +119,39 @@ function PerforatedEditorialCard({
           </div>
         </div>
 
-        {/* Editorial opis */}
+        {/* Editorial opis & meta podatki leta */}
         <div className="px-5 pt-4 pb-3 space-y-3">
           <p className="text-xs text-[#5E5346] leading-relaxed line-clamp-2">
             {flight.tagline}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#4A4035]">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#4A4035]">
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5EFE4] font-semibold">
               <Calendar className="w-3 h-3 text-[#C85A32]" />
-              {formatShortDateSi(flight.departureDate)} – {formatShortDateSi(flight.returnDate)} ({flight.stayDays} dni)
+              {formatShortDateSi(flight.departureDate)}–{formatShortDateSi(flight.returnDate)} ({flight.stayDays} dni)
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5EFE4]">
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold ${
+                flight.stops === 0
+                  ? 'bg-[#E9F5F0] text-[#1E5E4B]'
+                  : 'bg-[#F8EFE2] text-[#8A4F26]'
+              }`}
+            >
+              <Clock className="w-3 h-3" />
+              {flight.stops === 0 ? 'Direktni let' : `${flight.stops} postanek`}
+              {flight.durationMinutes ? ` • ${formatDurationMinutes(flight.durationMinutes)}` : ''}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] text-[#6E6253]">
+            <span className="inline-flex items-center gap-1">
               <Car className="w-3 h-3 text-[#2E6F5E]" />
               {flight.origin === 'LJU'
-                ? 'Brnik (25 min)'
+                ? 'Brnik – Ljubljana (25 min)'
                 : `${flight.originCityOnly} (${Math.round((flight.driveMinsFromLju / 60) * 10) / 10} h iz LJ)`}
             </span>
+            <span className="font-medium text-[#8A7B68]">{flight.flightMonthName}</span>
           </div>
 
           {includeTransferCost && (
@@ -141,7 +166,7 @@ function PerforatedEditorialCard({
         </div>
       </div>
 
-      {/* PERFORIRANI SPODNJI ODREZEK VOZOVNICE (BOARDING PASS STUB) */}
+      {/* PERFORIRANI SPODNJI ODREZEK VOZOVNICE */}
       <div className="relative pt-2">
         <div className="relative flex items-center justify-between">
           <span className="w-4 h-4 rounded-full bg-[#F6F1E7] border-r border-[#E6DEC8] -ml-2" />
@@ -150,15 +175,15 @@ function PerforatedEditorialCard({
         </div>
 
         <div className="px-5 py-3.5 flex items-center justify-between gap-2 bg-[#FCF8F1]">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             <span className="text-xs font-extrabold tracking-wider text-[#1F1A15]">
               {flight.origin}
             </span>
-            <Plane className="w-3.5 h-3.5 text-[#C85A32]" />
+            <Plane className="w-3.5 h-3.5 text-[#C85A32] shrink-0" />
             <span className="text-xs font-extrabold tracking-wider text-[#1F1A15]">
               {flight.destination}
             </span>
-            <span className="text-[11px] text-[#7A6E5F]">• {flight.airline}</span>
+            <span className="text-[11px] text-[#7A6E5F] truncate">• {flight.airline}</span>
           </div>
 
           <a
@@ -166,7 +191,7 @@ function PerforatedEditorialCard({
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1F1A15] hover:bg-[#C85A32] text-[#FFFDF9] text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1F1A15] hover:bg-[#C85A32] text-[#FFFDF9] text-xs font-semibold transition-colors shrink-0"
           >
             <span>Preveri</span>
             <ExternalLink className="w-3 h-3" />
@@ -189,6 +214,8 @@ export default function ThemeAdriaticAtelier({ engine }) {
     setDurationPreset,
     maxPrice,
     setMaxPrice,
+    nonStopOnly,
+    setNonStopOnly,
     selectedVibe,
     setSelectedVibe,
     includeTransferCost,
@@ -217,11 +244,15 @@ export default function ThemeAdriaticAtelier({ engine }) {
 
   const [featuredFlightId, setFeaturedFlightId] = useState(null);
   const [suitcaseOpen, setSuitcaseOpen] = useState(false);
-  // 'both' = Zemljevid + vozovnice, 'map' = Veliki zemljevid, 'cards' = Samo vozovnice
   const [layoutView, setLayoutView] = useState('both');
   const mapSectionRef = useRef(null);
 
   const topShowcaseFlights = useMemo(() => flights.slice(0, 5), [flights]);
+
+  const allYearMinPrice = useMemo(() => {
+    if (!monthlyOverview || monthlyOverview.length === 0) return 24;
+    return Math.min(...monthlyOverview.map((m) => m.minPrice));
+  }, [monthlyOverview]);
 
   const heroFlight = useMemo(() => {
     if (featuredFlightId) {
@@ -233,7 +264,7 @@ export default function ThemeAdriaticAtelier({ engine }) {
 
   const triggerSurpriseEscape = () => {
     if (flights.length === 0) return;
-    const pool = flights.slice(0, Math.min(12, flights.length));
+    const pool = flights.slice(0, Math.min(14, flights.length));
     const randomPick = pool[Math.floor(Math.random() * pool.length)];
     if (randomPick) {
       setFeaturedFlightId(randomPick.id);
@@ -255,7 +286,7 @@ export default function ThemeAdriaticAtelier({ engine }) {
       {/* =================================================================== */}
       {/* CELOZASLONSKA FOTOGRAFSKA KULISA (100VW FULL-BLEED EDITORIAL HERO)  */}
       {/* =================================================================== */}
-      <section className="relative w-full min-h-[90vh] flex flex-col justify-between overflow-hidden bg-[#18130E] text-white">
+      <section className="relative w-full min-h-[88vh] flex flex-col justify-between overflow-hidden bg-[#18130E] text-white">
         {heroFlight && (
           <img
             key={heroFlight.image + heroFlight.destination}
@@ -283,7 +314,6 @@ export default function ThemeAdriaticAtelier({ engine }) {
             </div>
           </div>
 
-          {/* Gumbi na desni */}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -363,16 +393,21 @@ export default function ThemeAdriaticAtelier({ engine }) {
                 <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs">
                   <Sparkles className="w-3.5 h-3.5 text-[#F4C095]" />
                   <span>
-                    Izpostavljen pobeg za <strong>{selectedMonthObj.label}</strong>
+                    {selectedMonthKey === ALL_MONTHS_KEY
+                      ? `Top kupčija (${heroFlight.flightMonthName} 2027)`
+                      : `Izpostavljen pobeg za ${selectedMonthObj.label}`}
                   </span>
                   <span className="opacity-50">•</span>
                   <span className="text-[#A7F3D0] font-semibold">
-                    {heroFlight.dealStats.label} (
-                    {heroFlight.dealStats.diffPct > 0
-                      ? `+${heroFlight.dealStats.diffPct}`
-                      : heroFlight.dealStats.diffPct}{' '}
-                    %)
+                    {heroFlight.dealStats.diffPct < 0
+                      ? `${Math.abs(heroFlight.dealStats.diffPct)} % manj kot povprečje`
+                      : heroFlight.dealStats.label}
                   </span>
+                  {heroFlight.isLivePrice && (
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/80 text-[10px] font-bold uppercase">
+                      Živa cena
+                    </span>
+                  )}
                 </div>
 
                 <h1 className="font-editorial text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.04] tracking-tight text-white">
@@ -381,8 +416,9 @@ export default function ThemeAdriaticAtelier({ engine }) {
                 </h1>
 
                 <p className="text-base sm:text-lg text-[#EFE7DA] max-w-2xl leading-relaxed">
-                  {heroFlight.tagline}. Direkten povratni polet iz letališča{' '}
-                  <strong className="text-white">{heroFlight.originName}</strong> za{' '}
+                  {heroFlight.tagline}.{' '}
+                  {heroFlight.stops === 0 ? 'Direktni povratni polet' : 'Povratni polet z 1 postankom'}{' '}
+                  iz letališča <strong className="text-white">{heroFlight.originName}</strong> za{' '}
                   <strong className="text-white">{heroFlight.stayDays} dni</strong> z družbo{' '}
                   {heroFlight.airline}.
                 </p>
@@ -426,10 +462,10 @@ export default function ThemeAdriaticAtelier({ engine }) {
             )}
           </div>
 
-          {/* DESNI MINI FILMSKI TRAK: TOP 5 VIKEND POBEGOV */}
+          {/* DESNI MINI FILMSKI TRAK: TOP 5 PONUDB */}
           <div className="lg:col-span-5 space-y-2.5">
             <div className="text-[11px] uppercase tracking-[0.22em] text-[#E6DEC8] font-semibold">
-              Top 5 ponudb v izbranem mesecu — premakni miško za predogled
+              Top 5 kupčij glede na povprečje — premakni miško za predogled
             </div>
             <div className="space-y-2">
               {topShowcaseFlights.map((f, idx) => {
@@ -460,7 +496,8 @@ export default function ThemeAdriaticAtelier({ engine }) {
                             active ? 'text-[#6D6051]' : 'text-white/70'
                           }`}
                         >
-                          iz {f.originCityOnly} • {formatShortDateSi(f.departureDate)} ({f.stayDays} dni)
+                          iz {f.originCityOnly} • {formatShortDateSi(f.departureDate)} ({f.stayDays} dni •{' '}
+                          {f.stops === 0 ? 'direktno' : '1 postanek'})
                         </div>
                       </div>
                     </div>
@@ -535,20 +572,51 @@ export default function ThemeAdriaticAtelier({ engine }) {
       </section>
 
       {/* =================================================================== */}
-      {/* CELOZASLONSKI 12-MESEČNI KOLEDARSKI TRAK                            */}
+      {/* CELOZASLONSKI TRAK: "VSI MESECI (TOP KUPČIJE)" + 12 MESECEV         */}
       {/* =================================================================== */}
       <section className="w-full bg-[#EFE8DA] border-b border-[#DFD5C0] px-5 sm:px-10 lg:px-16 py-5">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span className="text-xs uppercase tracking-[0.2em] text-[#6E6253] font-bold">
-            Izberi mesec potovanja (2027) — najnižje povratne cene po mesecih
+            Kdaj potovati? — izberi »Vsi meseci« za top kupčije čez celo leto ali posamezen mesec
           </span>
-          <span className="text-xs text-[#6E6253]">
-            Povprečna cena v izboru:{' '}
-            <strong className="text-[#1F1A15]">{summaryStats.avgPrice} €</strong>
-          </span>
+          <div className="flex items-center gap-4 text-xs text-[#6E6253]">
+            {summaryStats.liveCount > 0 && (
+              <span className="inline-flex items-center gap-1.5 text-[#1E5E4B] font-bold">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                {summaryStats.liveCount} živih cen v izboru
+              </span>
+            )}
+            <span>
+              Povprečna cena v izboru:{' '}
+              <strong className="text-[#1F1A15]">{summaryStats.avgPrice} €</strong>
+            </span>
+          </div>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-13 gap-2">
+          {/* GUMB: VSI MESECI (TOP KUPČIJE) */}
+          <button
+            type="button"
+            onClick={() => setSelectedMonthKey(ALL_MONTHS_KEY)}
+            className={`col-span-2 sm:col-span-2 lg:col-span-1 p-3 rounded-2xl text-left transition border ${
+              selectedMonthKey === ALL_MONTHS_KEY
+                ? 'bg-[#C85A32] text-white border-[#C85A32] shadow-md'
+                : 'bg-[#FFFDF9] text-[#1F1A15] border-[#C85A32]/40 hover:border-[#C85A32]'
+            }`}
+          >
+            <div className="text-xs font-extrabold flex items-center gap-1">
+              <Sparkles className="w-3 h-3 shrink-0" />
+              <span>Vsi meseci</span>
+            </div>
+            <div
+              className={`font-editorial text-lg font-semibold mt-0.5 ${
+                selectedMonthKey === ALL_MONTHS_KEY ? 'text-white' : 'text-[#C85A32]'
+              }`}
+            >
+              od {allYearMinPrice} €
+            </div>
+          </button>
+
           {monthlyOverview.map((m) => {
             const active = m.key === selectedMonthKey;
             return (
@@ -583,9 +651,9 @@ export default function ThemeAdriaticAtelier({ engine }) {
         ref={mapSectionRef}
         className="w-full px-5 sm:px-10 lg:px-16 py-10 space-y-8"
       >
-        {/* Nadzorna plošča za 7 odhodnih letališč, proračun in preklop Zemljevid / Vozovnice */}
         <div className="p-5 rounded-[28px] bg-[#FFFDF9] border border-[#E4DBC8] shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
+            {/* 7 Odhodnih letališč */}
             <div className="flex flex-wrap items-center gap-2">
               {ORIGIN_AIRPORTS.map((ap) => {
                 const active = origin === ap.code;
@@ -615,8 +683,8 @@ export default function ThemeAdriaticAtelier({ engine }) {
               })}
             </div>
 
-            {/* Iskalno polje, trajanje in razvrščanje */}
-            <div className="flex flex-wrap items-center gap-2.5">
+            {/* Iskanje, Postanki (Direktni / 1 postanek), Trajanje (2–9 dni), Razvrščanje */}
+            <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
                 <Search className="w-4 h-4 text-[#8C7F6E] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -624,8 +692,34 @@ export default function ThemeAdriaticAtelier({ engine }) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Mesto ali država..."
-                  className="pl-9 pr-4 py-2 rounded-full bg-[#F7F2E8] border border-[#E2D9C5] focus:border-[#C85A32] outline-none text-xs w-48"
+                  className="pl-9 pr-4 py-2 rounded-full bg-[#F7F2E8] border border-[#E2D9C5] focus:border-[#C85A32] outline-none text-xs w-44"
                 />
+              </div>
+
+              {/* PREKLOP: TUDI Z 1 POSTANKOM vs SAMO DIREKTNI */}
+              <div className="inline-flex items-center p-0.5 rounded-full bg-[#F7F2E8] border border-[#E2D9C5]">
+                <button
+                  type="button"
+                  onClick={() => setNonStopOnly(false)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                    !nonStopOnly
+                      ? 'bg-[#1F1A15] text-white shadow-xs'
+                      : 'text-[#5C5042] hover:text-[#1F1A15]'
+                  }`}
+                >
+                  Tudi z 1 postankom
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setNonStopOnly(true)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                    nonStopOnly
+                      ? 'bg-[#1E5E4B] text-white shadow-xs'
+                      : 'text-[#5C5042] hover:text-[#1F1A15]'
+                  }`}
+                >
+                  Samo direktni
+                </button>
               </div>
 
               <select
@@ -633,10 +727,11 @@ export default function ThemeAdriaticAtelier({ engine }) {
                 onChange={(e) => setDurationPreset(e.target.value)}
                 className="px-3.5 py-2 rounded-full bg-[#F7F2E8] border border-[#E2D9C5] text-xs font-semibold outline-none"
               >
-                <option value="2-3">Vikend (2–3 dni)</option>
-                <option value="4">Podaljšan vikend (4 dni)</option>
-                <option value="5">5 dni oddiha</option>
-                <option value="7">En teden (7 dni)</option>
+                <option value="2-9">Vsa trajanja (2–9 dni)</option>
+                <option value="2-4">Vikend (2–4 dni)</option>
+                <option value="5-9">Počitnice (5–9 dni)</option>
+                <option value="2-3">Kratek skok (2–3 dni)</option>
+                <option value="7">En teden (~7 dni)</option>
               </select>
 
               <select
@@ -644,27 +739,30 @@ export default function ThemeAdriaticAtelier({ engine }) {
                 onChange={(e) => setSortBy(e.target.value)}
                 className="px-3.5 py-2 rounded-full bg-[#F7F2E8] border border-[#E2D9C5] text-xs font-semibold outline-none"
               >
+                <option value="deal">Največji prihranek (% pod povp.)</option>
                 <option value="price">
                   {includeTransferCost ? 'Najceneje skupaj s potjo' : 'Najnižja cena karte'}
                 </option>
-                <option value="deal">Največji prihranek (Historian)</option>
                 <option value="date">Zgodnejši datum</option>
               </select>
             </div>
           </div>
 
-          {/* Drsnik proračuna + Preklop pogleda Zemljevid / Vozovnice */}
+          {/* Drsnik proračuna (privzeto 300 €, do 400 €+) + Preklop pogleda */}
           <div className="pt-3 border-t border-[#EFE8DA] flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4 flex-1 min-w-[240px] max-w-md">
+            <div className="flex items-center gap-4 flex-1 min-w-[250px] max-w-md">
               <span className="text-xs font-semibold text-[#5E5346] whitespace-nowrap">
-                Proračun karte: <strong className="text-[#1F1A15]">do {maxPrice} €</strong>
+                Proračun karte:{' '}
+                <strong className="text-[#1F1A15]">
+                  {maxPrice >= 400 ? 'brez omejitve' : `do ${maxPrice} €`}
+                </strong>
               </span>
               <input
                 type="range"
                 min={25}
-                max={300}
+                max={400}
                 step={5}
-                value={Math.min(300, maxPrice)}
+                value={Math.min(400, maxPrice)}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
                 className="w-full accent-[#C85A32] cursor-pointer"
               />
@@ -685,7 +783,6 @@ export default function ThemeAdriaticAtelier({ engine }) {
                 Samo ugodne kupčije ({summaryStats.goodDealsCount})
               </button>
 
-              {/* PREKLOP POGLEDA ZEMLJEVIDA IN VOZOVNIC */}
               <div className="inline-flex items-center p-1 rounded-full bg-[#F4EFE4] border border-[#E2D8C3]">
                 <button
                   type="button"
@@ -756,14 +853,14 @@ export default function ThemeAdriaticAtelier({ engine }) {
                   Ni najdenih pobegov za izbrane filtre
                 </h3>
                 <p className="text-xs text-[#6E6253]">
-                  Poskusi izbrati »Vsa doživetja« ali zvišati zgornjo mejo proračuna.
+                  Poskusi vklopiti »Tudi z 1 postankom«, izbrati »Vsi meseci« ali zvišati proračun.
                 </p>
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="flex items-baseline justify-between">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1F1A15]">
-                    Izbrane povratne vozovnice ({flights.length})
+                    Najugodnejši povratni leti ({flights.length})
                   </h2>
                   <span className="text-xs text-[#6E6253]">
                     Klikni na katerokoli vozovnico za 12-mesečni Historian cen
@@ -803,7 +900,7 @@ export default function ThemeAdriaticAtelier({ engine }) {
         </div>
       )}
 
-      {/* PREDAL: MOJ KOVČEK (PRIMERJALNIK SHRANJENIH POBEGOV) */}
+      {/* PREDAL: MOJ KOVČEK */}
       {suitcaseOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
@@ -833,7 +930,7 @@ export default function ThemeAdriaticAtelier({ engine }) {
 
             {savedFlights.length === 0 ? (
               <p className="text-sm text-[#6E6253] py-8 text-center">
-                Tvoj kovček je še prazen. Klikni srček na katerikoli vozovnici ali na zemljevidu za primerjavo letov in stroškov prevoza do letališča.
+                Tvoj kovček je še prazen. Klikni srček na katerikoli vozovnici ali na zemljevidu za primerjavo.
               </p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -857,7 +954,8 @@ export default function ThemeAdriaticAtelier({ engine }) {
                       </div>
                       <h4 className="font-editorial text-xl font-semibold mt-1">{f.cityName}</h4>
                       <p className="text-xs text-[#6E6253]">
-                        iz {f.originShort} • {f.stayDays} dni
+                        iz {f.originShort} • {f.stayDays} dni •{' '}
+                        {f.stops === 0 ? 'direktno' : '1 postanek'}
                       </p>
 
                       <div className="mt-3 space-y-1.5 text-xs border-t border-[#EFE8DA] pt-2.5">

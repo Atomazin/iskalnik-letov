@@ -84,32 +84,59 @@ const EUROPE_GEO_POLYGONS = [
   [
     [32.3, 35.1], [33.4, 35.35], [34.5, 35.6], [34.0, 34.95], [33.0, 34.6], [32.4, 34.75]
   ],
-  // Anatolija / Turčija
+  // Anatolija / Turčija & Bližnji vzhod
   [
-    [26.2, 40.0], [29.0, 41.1], [32.5, 41.8], [36.0, 41.3], [36.0, 36.5], [32.5, 36.1],
-    [30.4, 36.3], [27.4, 37.0], [26.6, 38.5]
+    [26.2, 40.0], [29.0, 41.1], [32.5, 41.8], [36.0, 41.3], [36.5, 36.5], [35.5, 31.0],
+    [32.5, 36.1], [30.4, 36.3], [27.4, 37.0], [26.6, 38.5]
+  ],
+  // Islandija
+  [
+    [-24.2, 63.8], [-22.6, 64.0], [-21.8, 65.5], [-18.5, 66.2], [-14.0, 65.3],
+    [-14.5, 64.2], [-19.0, 63.4], [-22.8, 63.8]
+  ],
+  // Madeira
+  [
+    [-17.25, 32.82], [-16.68, 32.75], [-16.75, 32.64], [-17.2, 32.72]
+  ],
+  // Kanarski otoki (Tenerife, Gran Canaria, Fuerteventura, Lanzarote)
+  [
+    [-16.9, 28.35], [-16.15, 28.55], [-16.4, 28.0], [-16.85, 28.05]
+  ],
+  [
+    [-15.85, 28.15], [-15.35, 28.12], [-15.4, 27.75], [-15.8, 27.82]
+  ],
+  [
+    [-14.5, 28.05], [-13.82, 28.72], [-13.85, 28.2], [-14.35, 28.02]
+  ],
+  [
+    [-13.88, 29.22], [-13.42, 29.18], [-13.55, 28.85], [-13.85, 28.88]
+  ],
+  // Maroko & severna Afrika
+  [
+    [-11.5, 28.5], [-9.8, 31.5], [-7.6, 33.6], [-5.8, 35.8], [-2.2, 35.1],
+    [3.0, 36.8], [10.2, 36.9], [11.0, 33.5], [10.0, 27.5], [-11.5, 27.5]
   ]
 ];
 
 const VIEW_REGIONS = [
-  { id: 'all', label: 'Cela Evropa', viewBox: '0 0 1400 780' },
-  { id: 'med', label: 'Sredozemlje & otoki', viewBox: '160 360 1120 400' },
-  { id: 'west', label: 'Zahod & sever', viewBox: '140 80 860 470' },
-  { id: 'alps', label: 'Regija Alpe–Jadran', viewBox: '510 295 450 285' }
+  { id: 'europe', label: 'Evropa', viewBox: '240 120 1120 620' },
+  { id: 'all', label: ' Vse + Kanarci & Islandija', viewBox: '0 0 1440 820' },
+  { id: 'med', label: 'Sredozemlje & otoki', viewBox: '310 420 1040 340' },
+  { id: 'alps', label: 'Regija Alpe–Jadran', viewBox: '630 340 430 265' }
 ];
 
-// Kartografska projekcija (popravljena za razmerje zemljepisne širine ~46°N)
+// Razširjena kartografska projekcija (-24.5°W do 37°E, 27.2°N do 66.2°N)
 function projectAtlas(lat, lon) {
-  const minLon = -12.5;
-  const maxLon = 36.5;
-  const minLat = 33.8;
-  const maxLat = 62.2;
+  const minLon = -24.5;
+  const maxLon = 37.0;
+  const minLat = 27.2;
+  const maxLat = 66.2;
 
   const clampedLon = Math.max(minLon, Math.min(maxLon, lon));
   const clampedLat = Math.max(minLat, Math.min(maxLat, lat));
 
-  const x = 60 + ((clampedLon - minLon) / (maxLon - minLon)) * 1280;
-  const y = 735 - ((clampedLat - minLat) / (maxLat - minLat)) * 685;
+  const x = 45 + ((clampedLon - minLon) / (maxLon - minLon)) * 1350;
+  const y = 785 - ((clampedLat - minLat) / (maxLat - minLat)) * 740;
   return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
 }
 
@@ -146,7 +173,7 @@ export default function EditorialFlightMap({
   onToggleExpand
 }) {
   const [hoveredDestCode, setHoveredDestCode] = useState(null);
-  const [regionId, setRegionId] = useState('all');
+  const [regionId, setRegionId] = useState('europe');
 
   const activeRegion = VIEW_REGIONS.find((r) => r.id === regionId) || VIEW_REGIONS[0];
 

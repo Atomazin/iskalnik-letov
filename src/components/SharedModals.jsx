@@ -70,8 +70,12 @@ export default function SharedModals({ engine }) {
 
         const avgPoints = series.map((s, i) => `${getX(i)},${getY(s.avgPrice)}`).join(' ');
         const minPoints = series.map((s, i) => `${getX(i)},${getY(s.minPrice)}`).join(' ');
+        const targetMonthIdx =
+          typeof flight.flightMonthIndex === 'number'
+            ? flight.flightMonthIndex
+            : selectedMonthObj.monthIndex;
         const inspectedMonth =
-          hoveredMonthIdx !== null ? series[hoveredMonthIdx] : series[selectedMonthObj.monthIndex];
+          hoveredMonthIdx !== null ? series[hoveredMonthIdx] : series[targetMonthIdx];
 
         return (
           <div
@@ -196,7 +200,7 @@ export default function SharedModals({ engine }) {
                             textAnchor="middle"
                             fontSize="10.5"
                             fontWeight={
-                              idx === selectedMonthObj.monthIndex || isInspected ? '700' : '400'
+                              idx === targetMonthIdx || isInspected ? '700' : '400'
                             }
                             fill={isInspected ? '#C85A32' : '#3b3229'}
                           >
@@ -207,7 +211,7 @@ export default function SharedModals({ engine }) {
                     })}
 
                     <circle
-                      cx={getX(selectedMonthObj.monthIndex)}
+                      cx={getX(targetMonthIdx)}
                       cy={getY(flight.price)}
                       r="6.5"
                       fill="#C85A32"
@@ -272,12 +276,13 @@ export default function SharedModals({ engine }) {
             </div>
 
             <div className="p-6 space-y-5 max-h-[82vh] overflow-y-auto text-xs">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {[
-                  { id: 'demo', label: 'Demo (7 letališč)' },
-                  { id: 'github_json', label: 'GitHub JSON baza' },
+                  { id: 'hybrid', label: 'Žive cene + 7 letališč' },
+                  { id: 'github_json', label: 'Samo živi JSON' },
                   { id: 'kiwi', label: 'Kiwi Tequila Live' },
-                  { id: 'amadeus', label: 'Amadeus OAuth2' }
+                  { id: 'amadeus', label: 'Amadeus OAuth2' },
+                  { id: 'demo', label: 'Referenčni katalog' }
                 ].map((src) => (
                   <button
                     key={src.id}
