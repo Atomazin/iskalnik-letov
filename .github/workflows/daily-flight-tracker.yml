@@ -1,0 +1,40 @@
+name: Daily Flight Price Tracker
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-prices:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check API key and fetch daily flight prices
+        env:
+          KIWI_TEQUILA_API_KEY: ${{ secrets.KIWI_TEQUILA_API_KEY }}
+        run: |
+          if [ -z "$KIWI_TEQUILA_API_KEY" ]; then
+            echo "### Manjka KIWI_TEQUILA_API_KEY" >> $GITHUB_STEP_SUMMARY
+            echo "Dodaj brezplačni Kiwi.com Tequila API ključ v **Settings → Secrets and variables → Actions → New repository secret** z imenom \`KIWI_TEQUILA_API_KEY\`." >> $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
+          node scripts/fetch-flights.mjs
+
+      - name: Commit updated price history
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add public/data/price-history.json data/price-history.json
+          git diff --staged --quiet || (git commit -m "chore: posodobi dnevno zgodovino cen letov ($(date +'%Y-%m-%d'))" && git push)
