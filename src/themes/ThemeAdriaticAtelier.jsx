@@ -28,6 +28,12 @@ import {
 } from '../data/flightEngine';
 import EditorialFlightMap from '../components/EditorialFlightMap';
 
+// Ocene imajo pred zneskom znak ~, da jih ni mogoče zamenjati s pravo ceno
+const formatPrice = (flight) => `${flight.isEstimate ? '~' : ''}${flight.effectivePrice} €`;
+
+const formatSaving = (stats) =>
+  `${Math.abs(stats.diffPct)} % manj kot ${stats.isMeasuredAvg ? '' : 'ocenjeno '}povprečje`;
+
 function PerforatedEditorialCard({
   flight,
   includeTransferCost,
@@ -38,7 +44,6 @@ function PerforatedEditorialCard({
 }) {
   const isBargain =
     flight.dealStats.tier === 'exceptional' || flight.dealStats.tier === 'good';
-  const savingAbs = Math.abs(flight.dealStats.diffPct);
 
   return (
     <article
@@ -70,7 +75,7 @@ function PerforatedEditorialCard({
                 }`}
               >
                 {flight.dealStats.diffPct < 0
-                  ? `${savingAbs} % manj kot povprečje`
+                  ? formatSaving(flight.dealStats)
                   : flight.dealStats.label}
               </span>
 
@@ -110,10 +115,14 @@ function PerforatedEditorialCard({
             </div>
             <div className="text-right shrink-0">
               <div className="font-editorial text-3xl font-bold text-white leading-none">
-                {flight.effectivePrice} €
+                {formatPrice(flight)}
               </div>
               <div className="text-[10px] text-[#E6DEC8] mt-1">
-                {includeTransferCost ? 'let + pot iz LJ' : 'povratna karta'}
+                {flight.isEstimate
+                  ? 'ocena, ni ponudba'
+                  : includeTransferCost
+                  ? 'let + pot iz LJ'
+                  : 'povratna karta'}
               </div>
             </div>
           </div>
@@ -247,11 +256,17 @@ export default function ThemeAdriaticAtelier({ engine }) {
   const [layoutView, setLayoutView] = useState('both');
   const mapSectionRef = useRef(null);
 
-  const topShowcaseFlights = useMemo(() => flights.slice(0, 5), [flights]);
+  const realFlights = useMemo(() => flights.filter((f) => !f.isEstimate), [flights]);
+  // Povprečja so večinoma še ocenjena, zato o vrstnem redu odloča najnižja prava cena
+  const topShowcaseFlights = useMemo(
+    () => [...realFlights].sort((a, b) => a.effectivePrice - b.effectivePrice).slice(0, 5),
+    [realFlights]
+  );
 
   const allYearMinPrice = useMemo(() => {
     if (!monthlyOverview || monthlyOverview.length === 0) return 24;
-    return Math.min(...monthlyOverview.map((m) => m.minPrice));
+    const real = monthlyOverview.filter((m) => !m.isEstimate);
+    return Math.min(...(real.length > 0 ? real : monthlyOverview).map((m) => m.minPrice));
   }, [monthlyOverview]);
 
   const heroFlight = useMemo(() => {
@@ -259,12 +274,13 @@ export default function ThemeAdriaticAtelier({ engine }) {
       const found = flights.find((f) => f.id === featuredFlightId);
       if (found) return found;
     }
-    return flights[0] || null;
-  }, [flights, featuredFlightId]);
+    return topShowcaseFlights[0] || flights[0] || null;
+  }, [flights, featuredFlightId, topShowcaseFlights]);
 
   const triggerSurpriseEscape = () => {
-    if (flights.length === 0) return;
-    const pool = flights.slice(0, Math.min(14, flights.length));
+    const candidates = realFlights.length > 0 ? realFlights : flights;
+    if (candidates.length === 0) return;
+    const pool = candidates.slice(0, 14);
     const randomPick = pool[Math.floor(Math.random() * pool.length)];
     if (randomPick) {
       setFeaturedFlightId(randomPick.id);
@@ -393,14 +409,16 @@ export default function ThemeAdriaticAtelier({ engine }) {
                 <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs">
                   <Sparkles className="w-3.5 h-3.5 text-[#F4C095]" />
                   <span>
-                    {selectedMonthKey === ALL_MONTHS_KEY
+                    {heroFlight.isEstimate
+                      ? `Ideja za pobeg (${heroFlight.flightMonthName} 2027)`
+                      : selectedMonthKey === ALL_MONTHS_KEY
                       ? `Top kupčija (${heroFlight.flightMonthName} 2027)`
                       : `Izpostavljen pobeg za ${selectedMonthObj.label}`}
                   </span>
                   <span className="opacity-50">•</span>
                   <span className="text-[#A7F3D0] font-semibold">
                     {heroFlight.dealStats.diffPct < 0
-                      ? `${Math.abs(heroFlight.dealStats.diffPct)} % manj kot povprečje`
+                      ? formatSaving(heroFlight.dealStats)
                       : heroFlight.dealStats.label}
                   </span>
                   {heroFlight.isLivePrice && (
@@ -431,8 +449,8 @@ export default function ThemeAdriaticAtelier({ engine }) {
                     className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#C85A32] hover:bg-[#D9653B] text-white font-semibold text-sm shadow-xl transition"
                   >
                     <span>
-                      Rezerviraj za {heroFlight.effectivePrice} €{' '}
-                      {includeTransferCost ? '(s prevozom)' : 'povratno'}
+                      {heroFlight.isEstimate ? 'Preveri pravo ceno, ocena' : 'Rezerviraj za'}{' '}
+                      {formatPrice(heroFlight)} {includeTransferCost ? '(s prevozom)' : 'povratno'}
                     </span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
@@ -465,9 +483,14 @@ export default function ThemeAdriaticAtelier({ engine }) {
           {/* DESNI MINI FILMSKI TRAK: TOP 5 PONUDB */}
           <div className="lg:col-span-5 space-y-2.5">
             <div className="text-[11px] uppercase tracking-[0.22em] text-[#E6DEC8] font-semibold">
-              Top 5 kupčij glede na povprečje — premakni miško za predogled
+              Top 5 najnižjih pravih cen — premakni miško za predogled
             </div>
             <div className="space-y-2">
+              {topShowcaseFlights.length === 0 && (
+                <div className="px-4 py-3 rounded-2xl bg-black/35 border border-white/15 text-sm text-white/85">
+                  Za ta izbor še ni pravih cen. Spodaj so prikazane samo ocene.
+                </div>
+              )}
               {topShowcaseFlights.map((f, idx) => {
                 const active = heroFlight?.id === f.id;
                 return (
@@ -503,7 +526,7 @@ export default function ThemeAdriaticAtelier({ engine }) {
                     </div>
 
                     <div className="flex items-center gap-2.5 shrink-0">
-                      {f.dealStats.diffPct < 0 && (
+                      {f.dealStats.isMeasuredAvg && f.dealStats.diffPct < 0 && (
                         <span
                           className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                             active
@@ -587,7 +610,7 @@ export default function ThemeAdriaticAtelier({ engine }) {
               </span>
             )}
             <span>
-              Povprečna cena v izboru:{' '}
+              {summaryStats.isEstimate ? 'Ocenjena povprečna cena:' : 'Povprečna prava cena v izboru:'}{' '}
               <strong className="text-[#1F1A15]">{summaryStats.avgPrice} €</strong>
             </span>
           </div>
@@ -632,11 +655,12 @@ export default function ThemeAdriaticAtelier({ engine }) {
               >
                 <div className="text-xs font-bold">{m.shortMonth}</div>
                 <div
-                  className={`font-editorial text-lg font-semibold mt-0.5 ${
-                    active ? 'text-[#F4C095]' : 'text-[#1E5E4B]'
+                  className={`font-editorial font-semibold mt-0.5 ${m.isEstimate ? 'text-sm' : 'text-lg'} ${
+                    active ? 'text-[#F4C095]' : m.isEstimate ? 'text-[#7A6E5F]' : 'text-[#1E5E4B]'
                   }`}
                 >
-                  od {m.minPrice} €
+                  {m.isEstimate ? 'ocena ~' : 'od '}
+                  {m.minPrice} €
                 </div>
               </button>
             );

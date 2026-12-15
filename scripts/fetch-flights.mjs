@@ -7,6 +7,25 @@ const RYANAIR_ORIGINS = ['TSF', 'VCE', 'TRS', 'ZAG', 'KLU'];
 
 const TARGET_YEAR = Number(process.env.TARGET_YEAR || 2027);
 const KIWI_API_KEY = process.env.KIWI_TEQUILA_API_KEY || '';
+const SERPAPI_KEY = (process.env.SERPAPI_KEY || '').trim();
+// Brezplačni paket ima 250 iskanj na mesec. Vikendi se iščejo vsak dan za vsa 4 letališča,
+// enotedenski termini pa izmenično po dve letališči: 6 iskanj na dan (do 186 na mesec).
+const SERPAPI_WEEKEND_ORIGINS = ['LJU', 'ZAG', 'TRS', 'GRZ'];
+const SERPAPI_WEEK_ROTATION = [
+  ['LJU', 'TRS'],
+  ['ZAG', 'GRZ']
+];
+
+function getSerpApiPlan(todayIso) {
+  const dayNumber = Math.floor(Date.parse(todayIso) / 86400000);
+  const weekOrigins = SERPAPI_WEEK_ROTATION[dayNumber % SERPAPI_WEEK_ROTATION.length];
+  return [
+    ...SERPAPI_WEEKEND_ORIGINS.map((origin) => ({ origin, travelDuration: '1', label: 'vikend' })),
+    ...weekOrigins.map((origin) => ({ origin, travelDuration: '2', label: 'en teden' }))
+  ];
+}
+// Google včasih vrne kodo mesta namesto letališča
+const AIRPORT_ALIASES = { QKL: 'CGN' };
 const PUBLIC_OUTPUT_PATH = path.resolve(process.cwd(), 'public/data/price-history.json');
 const LEGACY_OUTPUT_PATH = path.resolve(process.cwd(), 'data/price-history.json');
 
@@ -246,6 +265,78 @@ async function fetchKiwiMonth(origin, month, todayIso) {
   });
 }
 
+// Letališča, ki jih aplikacija pozna (IATA_LOCATIONS). Neznano letališče bi se
+// na zemljevidu narisalo na napačnem mestu, zato ga ne shranimo.
+async function loadKnownDestinations() {
+  const source = await fs.readFile(new URL('../src/data/flightEngine.js', import.meta.url), 'utf8');
+  const start = source.indexOf('export const IATA_LOCATIONS');
+  const block = start < 0 ? '' : source.slice(start).split(/\r?\n};/)[0];
+  const codes = new Set([...block.matchAll(/^\s+([A-Z]{3}): \{/gm)].map((m) => m[1]));
+  if (codes.size === 0) throw new Error('Seznama IATA_LOCATIONS ni bilo mogoče prebrati.');
+  return codes;
+}
+
+// 3. SERPAPI – GOOGLE TRAVEL EXPLORE
+// En klic vrne najcenejši povratni termin za vsako destinacijo v naslednjih 6 mesecih.
+async function fetchSerpApiExplore(origin, travelDuration, todayIso, knownDestinations) {
+  const params = new URLSearchParams({
+    engine: 'google_travel_explore',
+    departure_id: origin,
+    travel_duration: travelDuration,
+    travel_mode: '1',
+    stops: '2',
+    currency: 'EUR',
+    hl: 'en',
+    gl: 'si',
+    api_key: SERPAPI_KEY
+  });
+
+  const res = await fetch(`https://serpapi.com/search.json?${params.toString()}`);
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.error) {
+    const reason = String(json.error || 'neznana napaka').replaceAll(SERPAPI_KEY, '***');
+    const err = new Error(`SerpApi HTTP ${res.status}: ${reason}`);
+    // 401 = napačen ključ, 429 = porabljena iskanja: nadaljevanje nima smisla
+    err.shouldStop = res.status === 401 || res.status === 429;
+    throw err;
+  }
+
+  const results = [];
+  for (const item of Array.isArray(json.destinations) ? json.destinations : []) {
+    const rawCode = item.destination_airport?.code;
+    const destination = AIRPORT_ALIASES[rawCode] || rawCode;
+    const price = Math.round(Number(item.flight_price));
+    const departureDate = item.start_date || '';
+    const returnDate = item.end_date || '';
+    const stops = Number(item.number_of_stops) || 0;
+    if (!knownDestinations.has(destination) || !(price > 0) || stops > 1) continue;
+    if (!departureDate.startsWith(`${TARGET_YEAR}-`) || !returnDate) continue;
+
+    results.push({
+      date: todayIso,
+      origin,
+      destination,
+      cityTo: item.name || destination,
+      countryTo: item.country || 'Evropa',
+      monthKey: departureDate.slice(0, 7),
+      departureDate,
+      returnDate,
+      stayDays: Math.max(
+        1,
+        Math.round((Date.parse(returnDate) - Date.parse(departureDate)) / 86400000)
+      ),
+      price,
+      stops,
+      // Pri letih s postankom Google ne vrača zanesljivega trajanja
+      durationMinutes: stops === 0 ? Number(item.flight_duration) || null : null,
+      airlines: item.airline ? [item.airline] : [],
+      deepLink: '',
+      provider: 'GOOGLE_FLIGHTS'
+    });
+  }
+  return results;
+}
+
 function rebuildRouteStats(snapshots) {
   const grouped = new Map();
 
@@ -338,8 +429,33 @@ async function main() {
     }
   } else {
     console.log(
-      'Opomba: KIWI_TEQUILA_API_KEY ni nastavljen — shranjene so žive javne Ryanair cene.'
+      'Opomba: KIWI_TEQUILA_API_KEY ni nastavljen — Kiwi je preskočen.'
     );
+  }
+
+  // C) Google Flights prek SerpApi (če je nastavljen SERPAPI_KEY)
+  let serpApiCount = 0;
+  if (SERPAPI_KEY) {
+    console.log(`Zajemam Google Flights cene za ${SERPAPI_WEEKEND_ORIGINS.join(', ')}...`);
+    const knownDestinations = await loadKnownDestinations();
+    for (const { origin, travelDuration, label } of getSerpApiPlan(todayIso)) {
+      try {
+        const items = await fetchSerpApiExplore(
+          origin,
+          travelDuration,
+          todayIso,
+          knownDestinations
+        );
+        items.forEach(upsertToday);
+        serpApiCount += items.length;
+        console.log(`  ${origin} (${label}): ${items.length} ponudb`);
+      } catch (err) {
+        console.warn(`SerpApi opozorilo [${origin}, ${label}]:`, err.message);
+        if (err.shouldStop) break;
+      }
+    }
+  } else {
+    console.log('Opomba: SERPAPI_KEY ni nastavljen — Google Flights je preskočen.');
   }
 
   const newSnapshots = Array.from(bestTodayMap.values());
@@ -353,7 +469,11 @@ async function main() {
         targetYear: TARGET_YEAR,
         totalSnapshots: allSnapshots.length,
         lastRunAdded: newSnapshots.length,
-        sourcesUsed: KIWI_API_KEY ? ['RYANAIR_PUBLIC', 'KIWI_TEQUILA'] : ['RYANAIR_PUBLIC']
+        sourcesUsed: [
+          'RYANAIR_PUBLIC',
+          ...(KIWI_API_KEY ? ['KIWI_TEQUILA'] : []),
+          ...(serpApiCount > 0 ? ['GOOGLE_FLIGHTS'] : [])
+        ]
       },
       routeStats,
       snapshots: allSnapshots
