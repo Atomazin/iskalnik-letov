@@ -792,6 +792,22 @@ export function decorateFlightMeta(flight) {
   };
 }
 
+// Cene iz vgrajenega kataloga so izračunane, zato nikoli ne štejejo kot ugodna ponudba
+function markAsEstimate(stats) {
+  return {
+    ...stats,
+    tier: 'estimate',
+    label: 'Ocena',
+    diffEur: 0,
+    diffPct: 0,
+    badgeClass: 'bg-slate-100 text-slate-700 border-slate-300',
+    barColor: 'bg-slate-400',
+    recommendationTitle: 'Ocena – za to relacijo še ni prave cene',
+    recommendationText:
+      'Znesek je izračunan iz običajne cene in sezone, zato ni prava ponudba. Pred odločitvijo preveri ceno na Google Flights.'
+  };
+}
+
 export function getHistoricalStatsForRoute(
   originCode,
   destCode,
@@ -884,6 +900,18 @@ export function getHistoricalStatsForRoute(
     recommendationText = `Trenutna ponudba je ${diffPct} % (${diffEur} €) dražja od povprečja za ta mesec (${seasonalAvg} €).`;
   }
 
+  // Brez vsaj 4 meritev je povprečje izračunano, zato nakupa ne priporočamo z gotovostjo
+  if (!hasRichRealSamples) {
+    if (diffPct <= -10) {
+      recommendationTitle = 'Videti je ugodno – glede na ocenjeno povprečje';
+      recommendationText = `Cena (${Math.round(currentPrice)} €) je ${Math.abs(
+        diffPct
+      )} % pod ocenjenim povprečjem (${seasonalAvg} €). Za zanesljivo primerjavo zbiramo še prave cene.`;
+    } else if (diffPct > 10) {
+      recommendationTitle = 'Videti je drago – glede na ocenjeno povprečje';
+    }
+  }
+
   let gaugePercent = 50;
   if (currentPrice <= seasonalAvg) {
     const spanLow = Math.max(1, seasonalAvg - historicalMin);
@@ -938,6 +966,7 @@ export function getHistoricalStatsForRoute(
     .map((m) => m.monthName);
 
   return {
+    isMeasuredAvg: hasRichRealSamples,
     baseAnnualAvg,
     seasonalAvg,
     historicalMin,
@@ -1780,7 +1809,7 @@ export function useFlightFinder() {
           stayDays: f.stayDays,
           airline: f.airline,
           price: Math.round(f.price),
-          source: 'AUTO_SCAN'
+          source: f.source === 'CATALOG' ? 'OCENA' : 'AUTO_SCAN'
         }));
         setPriceHistoryLog((prev) => [...entries, ...prev].slice(0, 500));
         await new Promise((r) => setTimeout(r, 75));
@@ -1794,18 +1823,21 @@ export function useFlightFinder() {
   const enrichedFlights = useMemo(() => {
     return activeRawFlights.map((raw) => {
       const decorated = decorateFlightMeta(raw);
+      const isEstimate = raw.source === 'CATALOG';
+      const stats = getHistoricalStatsForRoute(
+        raw.origin,
+        raw.destination,
+        decorated.flightMonthIndex,
+        decorated.flightMonthKey,
+        raw.isLowCost,
+        raw.price,
+        remoteHistoryDb
+      );
       return {
         ...decorated,
+        isEstimate,
         effectivePrice: includeTransferCost ? decorated.totalDoorToDoorPrice : decorated.price,
-        dealStats: getHistoricalStatsForRoute(
-          raw.origin,
-          raw.destination,
-          decorated.flightMonthIndex,
-          decorated.flightMonthKey,
-          raw.isLowCost,
-          raw.price,
-          remoteHistoryDb
-        )
+        dealStats: isEstimate ? markAsEstimate(stats) : stats
       };
     });
   }, [activeRawFlights, remoteHistoryDb, includeTransferCost]);
@@ -1833,6 +1865,8 @@ export function useFlightFinder() {
     });
 
     list.sort((a, b) => {
+      // Prave cene so vedno pred ocenami
+      if (a.isEstimate !== b.isEstimate) return a.isEstimate ? 1 : -1;
       if (sortBy === 'deal') {
         return a.dealStats.diffPct - b.dealStats.diffPct || a.effectivePrice - b.effectivePrice;
       }
@@ -1864,7 +1898,9 @@ export function useFlightFinder() {
         lowCostOnly,
         400
       );
-      const combined = dataSource === 'github_json' ? liveForMonth : [...liveForMonth, ...catForMonth];
+      // Ocene uporabimo le za mesece, za katere ni nobene prave cene
+      const isEstimate = liveForMonth.length === 0 && dataSource !== 'github_json';
+      const combined = isEstimate ? catForMonth : liveForMonth;
       const minVal = combined.length > 0 ? Math.min(...combined.map((x) => x.price)) : 29;
       const avgVal =
         combined.length > 0
@@ -1873,7 +1909,8 @@ export function useFlightFinder() {
       return {
         ...mObj,
         minPrice: minVal,
-        avgPrice: avgVal
+        avgPrice: avgVal,
+        isEstimate
       };
     });
   }, [origin, durationBounds, nonStopOnly, lowCostOnly, remoteHistoryDb, dataSource]);
@@ -1882,7 +1919,9 @@ export function useFlightFinder() {
     if (filteredAndSortedFlights.length === 0) {
       return { minPrice: 0, avgPrice: 0, count: 0, goodDealsCount: 0, bestSavingPct: 0, liveCount: 0 };
     }
-    const prices = filteredAndSortedFlights.map((f) => f.effectivePrice);
+    const realFlights = filteredAndSortedFlights.filter((f) => !f.isEstimate);
+    const isEstimate = realFlights.length === 0;
+    const prices = (isEstimate ? filteredAndSortedFlights : realFlights).map((f) => f.effectivePrice);
     const minPrice = Math.min(...prices);
     const avgPrice = Math.round(prices.reduce((s, p) => s + p, 0) / prices.length);
     const goodDealsCount = filteredAndSortedFlights.filter(
@@ -1893,6 +1932,7 @@ export function useFlightFinder() {
     return {
       minPrice,
       avgPrice,
+      isEstimate,
       count: filteredAndSortedFlights.length,
       goodDealsCount,
       liveCount,

@@ -109,6 +109,7 @@ export default function SharedModals({ engine }) {
                   <div className="flex items-center justify-between gap-3 mb-1.5">
                     <span className="font-bold text-sm">{dealStats.recommendationTitle}</span>
                     <span className="text-2xl font-extrabold text-[#1E5E4B] font-editorial">
+                      {flight.isEstimate ? '~' : ''}
                       {flight.price} €
                     </span>
                   </div>
@@ -121,7 +122,7 @@ export default function SharedModals({ engine }) {
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
                     <span className="font-bold">
                       {inspectedMonth
-                        ? `${inspectedMonth.monthName}: povp. ${inspectedMonth.avgPrice} € • min. ${inspectedMonth.minPrice} €`
+                        ? `${inspectedMonth.monthName}: povp. ${inspectedMonth.avgPrice} € • min. ${inspectedMonth.minPrice} €${inspectedMonth.isRealData ? '' : ' (ocena)'}`
                         : 'Premakni miško čez mesece za podrobnosti'}
                     </span>
                     <div className="flex items-center gap-3 text-[11px]">
@@ -237,7 +238,10 @@ export default function SharedModals({ engine }) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold transition shadow-lg bg-[#C85A32] hover:bg-[#B24B25] text-white"
                   >
-                    <span>Preveri karto ({flight.price} €)</span>
+                    <span>
+                      Preveri karto ({flight.isEstimate ? 'ocena ~' : ''}
+                      {flight.price} €)
+                    </span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>

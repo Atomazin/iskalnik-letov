@@ -174,14 +174,24 @@ export default function EditorialFlightMap({
         });
       } else {
         existing.allRoutes.push(f);
-        if (f.effectivePrice < existing.bestFlight.effectivePrice) {
+        const best = existing.bestFlight;
+        // Prava cena ima prednost pred oceno, tudi če je višja
+        if (
+          f.isEstimate === best.isEstimate
+            ? f.effectivePrice < best.effectivePrice
+            : best.isEstimate
+        ) {
           existing.bestFlight = f;
         }
       }
     });
     // Uredi allRoutes po ceni
     grouped.forEach((entry) => {
-      entry.allRoutes.sort((a, b) => a.effectivePrice - b.effectivePrice);
+      entry.allRoutes.sort(
+        (a, b) =>
+          Number(Boolean(a.isEstimate)) - Number(Boolean(b.isEstimate)) ||
+          a.effectivePrice - b.effectivePrice
+      );
     });
     return Array.from(grouped.values());
   }, [flights]);
@@ -343,14 +353,16 @@ export default function EditorialFlightMap({
     });
 
     const ordered = [...destinationsGroup].sort(
-      (a, b) => a.bestFlight.effectivePrice - b.bestFlight.effectivePrice
+      (a, b) =>
+        Number(Boolean(a.bestFlight.isEstimate)) - Number(Boolean(b.bestFlight.isEstimate)) ||
+        a.bestFlight.effectivePrice - b.bestFlight.effectivePrice
     );
 
     const placed = [];
     ordered.forEach(({ bestFlight }) => {
       const code = bestFlight.destination;
       const p = projectAtlas(bestFlight.destLat, bestFlight.destLon);
-      const text = `${shortCityName(bestFlight.cityName)} ${bestFlight.effectivePrice}€`;
+      const text = `${shortCityName(bestFlight.cityName)} ${bestFlight.isEstimate ? '~' : ''}${bestFlight.effectivePrice}€`;
       const w = (text.length * 6.3 + 18) * k;
       const h = 21 * k;
       const g = 8 * k;
@@ -445,7 +457,7 @@ export default function EditorialFlightMap({
           </g>
         )}
         <title>
-          {`${bestFlight.cityName} – ${bestFlight.effectivePrice} € (odhodna letališča: ${allRoutes.length})`}
+          {`${bestFlight.cityName} – ${bestFlight.isEstimate ? 'ocena ~' : ''}${bestFlight.effectivePrice} € (odhodna letališča: ${allRoutes.length})`}
         </title>
       </>
     );
@@ -711,12 +723,13 @@ export default function EditorialFlightMap({
               </span>
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#1E5E4B]">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#1E5E4B]" />
-                Ugodno pod 12m povprečjem
+                Ugodno glede na povprečje
               </span>
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#C85A32]">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#C85A32]" />
                 Izbrana smer
               </span>
+              <span className="font-semibold">~ ocena, ni prava ponudba</span>
             </div>
             <span className="text-[11px] text-[#4A4035]">
               {hiddenLabelsCount > 0 && `Skritih oznak: ${hiddenLabelsCount} – približaj za prikaz. `}
@@ -792,6 +805,7 @@ export default function EditorialFlightMap({
                         </div>
                         <div className="text-right">
                           <div className="font-editorial text-base font-bold text-[#1E5E4B]">
+                            {r.isEstimate ? '~' : ''}
                             {r.effectivePrice} €
                           </div>
                           {includeTransferCost && (
@@ -808,7 +822,7 @@ export default function EditorialFlightMap({
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[#1E5E4B]">{activeFlight.dealStats.label}</span>
                     <span className="text-[11px] text-[#6E6253]">
-                      12m povp.: <strong>{activeFlight.dealStats.seasonalAvg} €</strong>
+                      {activeFlight.dealStats.isMeasuredAvg ? 'Povp.' : 'Ocenjeno povp.'}: <strong>{activeFlight.dealStats.seasonalAvg} €</strong>
                     </span>
                   </div>
                   <p className="text-[11px] text-[#5E5346] leading-snug">
@@ -831,7 +845,7 @@ export default function EditorialFlightMap({
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-[#C85A32] hover:bg-[#B24B25] text-white text-xs font-bold transition shadow-sm"
                 >
-                  <span>Rezerviraj</span>
+                  <span>{activeFlight.isEstimate ? 'Preveri' : 'Rezerviraj'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
