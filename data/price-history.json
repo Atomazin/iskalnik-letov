@@ -1,15 +1,23 @@
 {
   "meta": {
-    "updatedAt": "2026-12-15T17:26:10.284Z",
+    "updatedAt": "2026-12-15T19:38:55.553Z",
     "targetYear": 2027,
-    "totalSnapshots": 864,
-    "lastRunAdded": 864,
+    "totalSnapshots": 966,
+    "lastRunAdded": 966,
     "sourcesUsed": [
-      "RYANAIR_PUBLIC"
+      "RYANAIR_PUBLIC",
+      "GOOGLE_FLIGHTS"
     ]
   },
   "routeStats": {
     "TSF_CRL_2027-01": {
+      "avgPrice": 30,
+      "minPrice": 30,
+      "maxPrice": 30,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TSF_BUD_2027-01": {
       "avgPrice": 30,
       "minPrice": 30,
       "maxPrice": 30,
@@ -30,10 +38,10 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TSF_BUD_2027-01": {
-      "avgPrice": 31,
-      "minPrice": 31,
-      "maxPrice": 31,
+    "TSF_MRS_2027-01": {
+      "avgPrice": 32,
+      "minPrice": 32,
+      "maxPrice": 32,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -44,10 +52,10 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TSF_MRS_2027-01": {
-      "avgPrice": 34,
-      "minPrice": 34,
-      "maxPrice": 34,
+    "TSF_BER_2027-01": {
+      "avgPrice": 35,
+      "minPrice": 35,
+      "maxPrice": 35,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -58,31 +66,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TSF_AGP_2027-01": {
-      "avgPrice": 35,
-      "minPrice": 35,
-      "maxPrice": 35,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "TSF_BER_2027-01": {
+    "TSF_OPO_2027-01": {
       "avgPrice": 37,
       "minPrice": 37,
       "maxPrice": 37,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TSF_OPO_2027-01": {
+    "TSF_AGP_2027-01": {
       "avgPrice": 39,
       "minPrice": 39,
       "maxPrice": 39,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "TSF_ALC_2027-01": {
-      "avgPrice": 42,
-      "minPrice": 42,
-      "maxPrice": 42,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -93,10 +87,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "TSF_ALC_2027-01": {
+      "avgPrice": 44,
+      "minPrice": 44,
+      "maxPrice": 44,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "TSF_LPA_2027-01": {
-      "avgPrice": 64,
-      "minPrice": 64,
-      "maxPrice": 64,
+      "avgPrice": 62,
+      "minPrice": 62,
+      "maxPrice": 62,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -129,9 +130,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "TSF_CRL_2027-02": {
-      "avgPrice": 32,
-      "minPrice": 32,
-      "maxPrice": 32,
+      "avgPrice": 33,
+      "minPrice": 33,
+      "maxPrice": 33,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -310,17 +311,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TSF_LIS_2027-03": {
+    "TSF_BHX_2027-03": {
       "avgPrice": 74,
       "minPrice": 74,
       "maxPrice": 74,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TSF_BHX_2027-03": {
-      "avgPrice": 74,
-      "minPrice": 74,
-      "maxPrice": 74,
+    "TSF_LIS_2027-03": {
+      "avgPrice": 75,
+      "minPrice": 75,
+      "maxPrice": 75,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -506,6 +507,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "TSF_BUD_2027-05": {
+      "avgPrice": 70,
+      "minPrice": 70,
+      "maxPrice": 70,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "TSF_EMA_2027-05": {
       "avgPrice": 70,
       "minPrice": 70,
@@ -524,13 +532,6 @@
       "avgPrice": 71,
       "minPrice": 71,
       "maxPrice": 71,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "TSF_BUD_2027-05": {
-      "avgPrice": 75,
-      "minPrice": 75,
-      "maxPrice": 75,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -597,17 +598,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TSF_PMI_2027-06": {
+    "TSF_BUD_2027-06": {
       "avgPrice": 63,
       "minPrice": 63,
       "maxPrice": 63,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TSF_BUD_2027-06": {
-      "avgPrice": 69,
-      "minPrice": 69,
-      "maxPrice": 69,
+    "TSF_PMI_2027-06": {
+      "avgPrice": 63,
+      "minPrice": 63,
+      "maxPrice": 63,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -905,6 +906,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "TSF_EIN_2027-08": {
+      "avgPrice": 125,
+      "minPrice": 125,
+      "maxPrice": 125,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "TSF_OTP_2027-08": {
       "avgPrice": 126,
       "minPrice": 126,
@@ -919,10 +927,10 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TSF_EIN_2027-08": {
-      "avgPrice": 134,
-      "minPrice": 134,
-      "maxPrice": 134,
+    "TSF_EMA_2027-08": {
+      "avgPrice": 130,
+      "minPrice": 130,
+      "maxPrice": 130,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -944,13 +952,6 @@
       "avgPrice": 155,
       "minPrice": 155,
       "maxPrice": 155,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "TSF_EMA_2027-08": {
-      "avgPrice": 158,
-      "minPrice": 158,
-      "maxPrice": 158,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -1276,6 +1277,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "VCE_BRI_2027-01": {
+      "avgPrice": 30,
+      "minPrice": 30,
+      "maxPrice": 30,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "VCE_BRS_2027-01": {
       "avgPrice": 30,
       "minPrice": 30,
@@ -1325,13 +1333,6 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "VCE_BRI_2027-01": {
-      "avgPrice": 31,
-      "minPrice": 31,
-      "maxPrice": 31,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
     "VCE_ALC_2027-01": {
       "avgPrice": 32,
       "minPrice": 32,
@@ -1354,9 +1355,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "VCE_BCN_2027-01": {
-      "avgPrice": 37,
-      "minPrice": 37,
-      "maxPrice": 37,
+      "avgPrice": 36,
+      "minPrice": 36,
+      "maxPrice": 36,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -1368,16 +1369,16 @@
       "bestPriceDate": "2026-12-15"
     },
     "VCE_CPH_2027-01": {
-      "avgPrice": 42,
-      "minPrice": 42,
-      "maxPrice": 42,
+      "avgPrice": 41,
+      "minPrice": 41,
+      "maxPrice": 41,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
     "VCE_BDS_2027-01": {
-      "avgPrice": 46,
-      "minPrice": 46,
-      "maxPrice": 46,
+      "avgPrice": 44,
+      "minPrice": 44,
+      "maxPrice": 44,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -1396,9 +1397,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "VCE_EDI_2027-01": {
-      "avgPrice": 68,
-      "minPrice": 68,
-      "maxPrice": 68,
+      "avgPrice": 67,
+      "minPrice": 67,
+      "maxPrice": 67,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -1465,6 +1466,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "VCE_BDS_2027-02": {
+      "avgPrice": 34,
+      "minPrice": 34,
+      "maxPrice": 34,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "VCE_MAN_2027-02": {
       "avgPrice": 35,
       "minPrice": 35,
@@ -1476,13 +1484,6 @@
       "avgPrice": 35,
       "minPrice": 35,
       "maxPrice": 35,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "VCE_BDS_2027-02": {
-      "avgPrice": 36,
-      "minPrice": 36,
-      "maxPrice": 36,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -1633,17 +1634,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "VCE_EDI_2027-03": {
+    "VCE_AGP_2027-03": {
       "avgPrice": 54,
       "minPrice": 54,
       "maxPrice": 54,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "VCE_AGP_2027-03": {
-      "avgPrice": 54,
-      "minPrice": 54,
-      "maxPrice": 54,
+    "VCE_EDI_2027-03": {
+      "avgPrice": 55,
+      "minPrice": 55,
+      "maxPrice": 55,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -1703,17 +1704,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "VCE_BRI_2027-04": {
+      "avgPrice": 49,
+      "minPrice": 49,
+      "maxPrice": 49,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "VCE_BUD_2027-04": {
       "avgPrice": 50,
       "minPrice": 50,
       "maxPrice": 50,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "VCE_BRI_2027-04": {
-      "avgPrice": 51,
-      "minPrice": 51,
-      "maxPrice": 51,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -1857,6 +1858,20 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "VCE_BRI_2027-05": {
+      "avgPrice": 46,
+      "minPrice": 46,
+      "maxPrice": 46,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "VCE_CTA_2027-05": {
+      "avgPrice": 46,
+      "minPrice": 46,
+      "maxPrice": 46,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "VCE_NAP_2027-05": {
       "avgPrice": 53,
       "minPrice": 53,
@@ -1868,6 +1883,13 @@
       "avgPrice": 56,
       "minPrice": 56,
       "maxPrice": 56,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "VCE_CAG_2027-05": {
+      "avgPrice": 57,
+      "minPrice": 57,
+      "maxPrice": 57,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -1892,24 +1914,10 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "VCE_BRI_2027-05": {
-      "avgPrice": 66,
-      "minPrice": 66,
-      "maxPrice": 66,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "VCE_CTA_2027-05": {
-      "avgPrice": 66,
-      "minPrice": 66,
-      "maxPrice": 66,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "VCE_CAG_2027-05": {
-      "avgPrice": 69,
-      "minPrice": 69,
-      "maxPrice": 69,
+    "VCE_KRK_2027-05": {
+      "avgPrice": 65,
+      "minPrice": 65,
+      "maxPrice": 65,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -1931,13 +1939,6 @@
       "avgPrice": 73,
       "minPrice": 73,
       "maxPrice": 73,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "VCE_KRK_2027-05": {
-      "avgPrice": 75,
-      "minPrice": 75,
-      "maxPrice": 75,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -3012,6 +3013,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "TRS_PMO_2027-01": {
+      "avgPrice": 30,
+      "minPrice": 30,
+      "maxPrice": 30,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "TRS_TIA_2027-01": {
       "avgPrice": 30,
       "minPrice": 30,
@@ -3027,16 +3035,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "TRS_STN_2027-01": {
-      "avgPrice": 31,
-      "minPrice": 31,
-      "maxPrice": 31,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "TRS_PMO_2027-01": {
-      "avgPrice": 31,
-      "minPrice": 31,
-      "maxPrice": 31,
+      "avgPrice": 30,
+      "minPrice": 30,
+      "maxPrice": 30,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -3062,23 +3063,23 @@
       "bestPriceDate": "2026-12-15"
     },
     "TRS_DUB_2027-01": {
-      "avgPrice": 43,
-      "minPrice": 43,
-      "maxPrice": 43,
+      "avgPrice": 42,
+      "minPrice": 42,
+      "maxPrice": 42,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
     "TRS_SVQ_2027-01": {
-      "avgPrice": 51,
-      "minPrice": 51,
-      "maxPrice": 51,
+      "avgPrice": 50,
+      "minPrice": 50,
+      "maxPrice": 50,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
     "TRS_KRK_2027-01": {
-      "avgPrice": 93,
-      "minPrice": 93,
-      "maxPrice": 93,
+      "avgPrice": 91,
+      "minPrice": 91,
+      "maxPrice": 91,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -3153,9 +3154,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "TRS_CRL_2027-02": {
-      "avgPrice": 36,
-      "minPrice": 36,
-      "maxPrice": 36,
+      "avgPrice": 35,
+      "minPrice": 35,
+      "maxPrice": 35,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -3468,9 +3469,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "TRS_AGP_2027-04": {
-      "avgPrice": 70,
-      "minPrice": 70,
-      "maxPrice": 70,
+      "avgPrice": 74,
+      "minPrice": 74,
+      "maxPrice": 74,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -3544,6 +3545,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "TRS_VLC_2027-05": {
+      "avgPrice": 65,
+      "minPrice": 65,
+      "maxPrice": 65,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "TRS_AGP_2027-05": {
       "avgPrice": 66,
       "minPrice": 66,
@@ -3551,17 +3559,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TRS_BVA_2027-05": {
+    "TRS_BRI_2027-05": {
       "avgPrice": 67,
       "minPrice": 67,
       "maxPrice": 67,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "TRS_BRI_2027-05": {
-      "avgPrice": 68,
-      "minPrice": 68,
-      "maxPrice": 68,
+    "TRS_BVA_2027-05": {
+      "avgPrice": 67,
+      "minPrice": 67,
+      "maxPrice": 67,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -3590,13 +3598,6 @@
       "avgPrice": 70,
       "minPrice": 70,
       "maxPrice": 70,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "TRS_VLC_2027-05": {
-      "avgPrice": 71,
-      "minPrice": 71,
-      "maxPrice": 71,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -3642,6 +3643,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "TRS_KRK_2027-06": {
+      "avgPrice": 55,
+      "minPrice": 55,
+      "maxPrice": 55,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "TRS_MLA_2027-06": {
       "avgPrice": 55,
       "minPrice": 55,
@@ -3674,13 +3682,6 @@
       "avgPrice": 61,
       "minPrice": 61,
       "maxPrice": 61,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "TRS_KRK_2027-06": {
-      "avgPrice": 66,
-      "minPrice": 66,
-      "maxPrice": 66,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -3726,6 +3727,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "TRS_BER_2027-06": {
+      "avgPrice": 79,
+      "minPrice": 79,
+      "maxPrice": 79,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "TRS_PRG_2027-06": {
       "avgPrice": 79,
       "minPrice": 79,
@@ -3758,13 +3766,6 @@
       "avgPrice": 96,
       "minPrice": 96,
       "maxPrice": 96,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "TRS_BER_2027-06": {
-      "avgPrice": 97,
-      "minPrice": 97,
-      "maxPrice": 97,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -4013,17 +4014,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "TRS_OLB_2027-08": {
+      "avgPrice": 120,
+      "minPrice": 120,
+      "maxPrice": 120,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "TRS_STN_2027-08": {
       "avgPrice": 121,
       "minPrice": 121,
       "maxPrice": 121,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "TRS_OLB_2027-08": {
-      "avgPrice": 124,
-      "minPrice": 124,
-      "maxPrice": 124,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -4433,14 +4434,14 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "ZAG_FKB_2027-01": {
-      "avgPrice": 31,
-      "minPrice": 31,
-      "maxPrice": 31,
+    "ZAG_BSL_2027-01": {
+      "avgPrice": 32,
+      "minPrice": 32,
+      "maxPrice": 32,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "ZAG_BSL_2027-01": {
+    "ZAG_FKB_2027-01": {
       "avgPrice": 32,
       "minPrice": 32,
       "maxPrice": 32,
@@ -4476,16 +4477,16 @@
       "bestPriceDate": "2026-12-15"
     },
     "ZAG_NRN_2027-01": {
-      "avgPrice": 45,
-      "minPrice": 45,
-      "maxPrice": 45,
+      "avgPrice": 47,
+      "minPrice": 47,
+      "maxPrice": 47,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
     "ZAG_ALC_2027-01": {
-      "avgPrice": 52,
-      "minPrice": 52,
-      "maxPrice": 52,
+      "avgPrice": 51,
+      "minPrice": 51,
+      "maxPrice": 51,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -4497,16 +4498,16 @@
       "bestPriceDate": "2026-12-15"
     },
     "ZAG_DUB_2027-01": {
-      "avgPrice": 58,
-      "minPrice": 58,
-      "maxPrice": 58,
+      "avgPrice": 61,
+      "minPrice": 61,
+      "maxPrice": 61,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
     "ZAG_EIN_2027-01": {
-      "avgPrice": 62,
-      "minPrice": 62,
-      "maxPrice": 62,
+      "avgPrice": 71,
+      "minPrice": 71,
+      "maxPrice": 71,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -4538,17 +4539,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "ZAG_FKB_2027-02": {
-      "avgPrice": 33,
-      "minPrice": 33,
-      "maxPrice": 33,
+    "ZAG_FCO_2027-02": {
+      "avgPrice": 34,
+      "minPrice": 34,
+      "maxPrice": 34,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "ZAG_FCO_2027-02": {
-      "avgPrice": 35,
-      "minPrice": 35,
-      "maxPrice": 35,
+    "ZAG_FKB_2027-02": {
+      "avgPrice": 34,
+      "minPrice": 34,
+      "maxPrice": 34,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -4616,9 +4617,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "ZAG_DUB_2027-02": {
-      "avgPrice": 62,
-      "minPrice": 62,
-      "maxPrice": 62,
+      "avgPrice": 57,
+      "minPrice": 57,
+      "maxPrice": 57,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -4748,17 +4749,17 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "ZAG_ACE_2027-03": {
+    "ZAG_PMO_2027-03": {
       "avgPrice": 92,
       "minPrice": 92,
       "maxPrice": 92,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "ZAG_PMO_2027-03": {
-      "avgPrice": 92,
-      "minPrice": 92,
-      "maxPrice": 92,
+    "ZAG_ACE_2027-03": {
+      "avgPrice": 99,
+      "minPrice": 99,
+      "maxPrice": 99,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -5098,6 +5099,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "ZAG_MAN_2027-06": {
+      "avgPrice": 70,
+      "minPrice": 70,
+      "maxPrice": 70,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "ZAG_PFO_2027-06": {
       "avgPrice": 70,
       "minPrice": 70,
@@ -5123,13 +5131,6 @@
       "avgPrice": 85,
       "minPrice": 85,
       "maxPrice": 85,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
-    "ZAG_MAN_2027-06": {
-      "avgPrice": 90,
-      "minPrice": 90,
-      "maxPrice": 90,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -5162,9 +5163,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "ZAG_DUB_2027-06": {
-      "avgPrice": 145,
-      "minPrice": 145,
-      "maxPrice": 145,
+      "avgPrice": 123,
+      "minPrice": 123,
+      "maxPrice": 123,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -5792,9 +5793,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "ZAG_ACE_2027-11": {
-      "avgPrice": 134,
-      "minPrice": 134,
-      "maxPrice": 134,
+      "avgPrice": 135,
+      "minPrice": 135,
+      "maxPrice": 135,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -5883,9 +5884,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "KLU_PMI_2027-05": {
-      "avgPrice": 94,
-      "minPrice": 94,
-      "maxPrice": 94,
+      "avgPrice": 84,
+      "minPrice": 84,
+      "maxPrice": 84,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -5903,6 +5904,13 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
+    "KLU_PMI_2027-06": {
+      "avgPrice": 91,
+      "minPrice": 91,
+      "maxPrice": 91,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
     "KLU_STN_2027-06": {
       "avgPrice": 97,
       "minPrice": 97,
@@ -5910,17 +5918,10 @@
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
-    "KLU_PMI_2027-06": {
-      "avgPrice": 99,
-      "minPrice": 99,
-      "maxPrice": 99,
-      "sampleCount": 1,
-      "bestPriceDate": "2026-12-15"
-    },
     "KLU_BDS_2027-06": {
-      "avgPrice": 176,
-      "minPrice": 176,
-      "maxPrice": 176,
+      "avgPrice": 177,
+      "minPrice": 177,
+      "maxPrice": 177,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -6009,9 +6010,9 @@
       "bestPriceDate": "2026-12-15"
     },
     "KLU_OPO_2027-09": {
-      "avgPrice": 201,
-      "minPrice": 201,
-      "maxPrice": 201,
+      "avgPrice": 200,
+      "minPrice": 200,
+      "maxPrice": 200,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
     },
@@ -6056,6 +6057,706 @@
       "maxPrice": 100,
       "sampleCount": 1,
       "bestPriceDate": "2026-12-15"
+    },
+    "LJU_CDG_2027-02": {
+      "avgPrice": 174,
+      "minPrice": 166,
+      "maxPrice": 182,
+      "sampleCount": 2,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_LTN_2027-01": {
+      "avgPrice": 66,
+      "minPrice": 66,
+      "maxPrice": 66,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_FCO_2027-01": {
+      "avgPrice": 165,
+      "minPrice": 165,
+      "maxPrice": 165,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_BCN_2027-02": {
+      "avgPrice": 105,
+      "minPrice": 105,
+      "maxPrice": 105,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_AMS_2027-02": {
+      "avgPrice": 197,
+      "minPrice": 192,
+      "maxPrice": 202,
+      "sampleCount": 2,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_LIS_2027-01": {
+      "avgPrice": 194,
+      "minPrice": 194,
+      "maxPrice": 194,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_BER_2027-02": {
+      "avgPrice": 173,
+      "minPrice": 173,
+      "maxPrice": 173,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_PRG_2027-01": {
+      "avgPrice": 163,
+      "minPrice": 163,
+      "maxPrice": 163,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_MAD_2027-01": {
+      "avgPrice": 171,
+      "minPrice": 171,
+      "maxPrice": 171,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_ATH_2027-01": {
+      "avgPrice": 159,
+      "minPrice": 159,
+      "maxPrice": 159,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_SAW_2027-01": {
+      "avgPrice": 149,
+      "minPrice": 149,
+      "maxPrice": 149,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_BUD_2027-01": {
+      "avgPrice": 174,
+      "minPrice": 174,
+      "maxPrice": 174,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_DUB_2027-02": {
+      "avgPrice": 176,
+      "minPrice": 176,
+      "maxPrice": 176,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_MXP_2027-01": {
+      "avgPrice": 154,
+      "minPrice": 154,
+      "maxPrice": 154,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_MUC_2027-01": {
+      "avgPrice": 179,
+      "minPrice": 179,
+      "maxPrice": 179,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_OPO_2027-03": {
+      "avgPrice": 201,
+      "minPrice": 201,
+      "maxPrice": 201,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_JMK_2027-05": {
+      "avgPrice": 197,
+      "minPrice": 197,
+      "maxPrice": 197,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_ZRH_2027-01": {
+      "avgPrice": 167,
+      "minPrice": 167,
+      "maxPrice": 167,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_VLC_2027-03": {
+      "avgPrice": 191,
+      "minPrice": 191,
+      "maxPrice": 191,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_KRK_2027-01": {
+      "avgPrice": 148,
+      "minPrice": 148,
+      "maxPrice": 148,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_NCE_2027-01": {
+      "avgPrice": 165,
+      "minPrice": 165,
+      "maxPrice": 165,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_HAM_2027-02": {
+      "avgPrice": 162,
+      "minPrice": 162,
+      "maxPrice": 162,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_FRA_2027-03": {
+      "avgPrice": 181,
+      "minPrice": 181,
+      "maxPrice": 181,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_MRS_2027-01": {
+      "avgPrice": 185,
+      "minPrice": 185,
+      "maxPrice": 185,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_CGN_2027-02": {
+      "avgPrice": 157,
+      "minPrice": 157,
+      "maxPrice": 157,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_WAW_2027-04": {
+      "avgPrice": 176,
+      "minPrice": 176,
+      "maxPrice": 176,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_FAO_2027-01": {
+      "avgPrice": 261,
+      "minPrice": 261,
+      "maxPrice": 261,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_LIS_2027-02": {
+      "avgPrice": 197,
+      "minPrice": 197,
+      "maxPrice": 197,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_STN_2027-01": {
+      "avgPrice": 47,
+      "minPrice": 47,
+      "maxPrice": 47,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_BCN_2027-03": {
+      "avgPrice": 151,
+      "minPrice": 151,
+      "maxPrice": 151,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_AMS_2027-01": {
+      "avgPrice": 190,
+      "minPrice": 190,
+      "maxPrice": 190,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_BER_2027-01": {
+      "avgPrice": 151,
+      "minPrice": 151,
+      "maxPrice": 151,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_PRG_2027-02": {
+      "avgPrice": 171,
+      "minPrice": 171,
+      "maxPrice": 171,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_MAD_2027-01": {
+      "avgPrice": 150,
+      "minPrice": 150,
+      "maxPrice": 150,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_ATH_2027-02": {
+      "avgPrice": 143,
+      "minPrice": 143,
+      "maxPrice": 143,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_IST_2027-01": {
+      "avgPrice": 172,
+      "minPrice": 172,
+      "maxPrice": 172,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_VIE_2027-02": {
+      "avgPrice": 171,
+      "minPrice": 171,
+      "maxPrice": 171,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_BUD_2027-02": {
+      "avgPrice": 186,
+      "minPrice": 186,
+      "maxPrice": 186,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_JTR_2027-02": {
+      "avgPrice": 230,
+      "minPrice": 230,
+      "maxPrice": 230,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_MUC_2027-02": {
+      "avgPrice": 128,
+      "minPrice": 128,
+      "maxPrice": 128,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_OPO_2027-01": {
+      "avgPrice": 209,
+      "minPrice": 209,
+      "maxPrice": 209,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_SVQ_2027-03": {
+      "avgPrice": 269,
+      "minPrice": 269,
+      "maxPrice": 269,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_JMK_2027-01": {
+      "avgPrice": 328,
+      "minPrice": 328,
+      "maxPrice": 328,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_ZRH_2027-01": {
+      "avgPrice": 157,
+      "minPrice": 157,
+      "maxPrice": 157,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_BOD_2027-01": {
+      "avgPrice": 286,
+      "minPrice": 286,
+      "maxPrice": 286,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_VLC_2027-02": {
+      "avgPrice": 188,
+      "minPrice": 188,
+      "maxPrice": 188,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_KRK_2027-03": {
+      "avgPrice": 153,
+      "minPrice": 153,
+      "maxPrice": 153,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_NCE_2027-01": {
+      "avgPrice": 208,
+      "minPrice": 208,
+      "maxPrice": 208,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_HAM_2027-01": {
+      "avgPrice": 210,
+      "minPrice": 210,
+      "maxPrice": 210,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_FRA_2027-03": {
+      "avgPrice": 179,
+      "minPrice": 179,
+      "maxPrice": 179,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_MRS_2027-02": {
+      "avgPrice": 206,
+      "minPrice": 206,
+      "maxPrice": 206,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_BRS_2027-01": {
+      "avgPrice": 286,
+      "minPrice": 286,
+      "maxPrice": 286,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_WMI_2027-01": {
+      "avgPrice": 34,
+      "minPrice": 34,
+      "maxPrice": 34,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_ORK_2027-01": {
+      "avgPrice": 286,
+      "minPrice": 286,
+      "maxPrice": 286,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "ZAG_FAO_2027-01": {
+      "avgPrice": 199,
+      "minPrice": 199,
+      "maxPrice": 199,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_FCO_2027-01": {
+      "avgPrice": 122,
+      "minPrice": 122,
+      "maxPrice": 122,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_AMS_2027-02": {
+      "avgPrice": 219,
+      "minPrice": 219,
+      "maxPrice": 219,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_LIS_2027-01": {
+      "avgPrice": 352,
+      "minPrice": 352,
+      "maxPrice": 352,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_VIE_2027-01": {
+      "avgPrice": 233,
+      "minPrice": 233,
+      "maxPrice": 233,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_BUD_2027-06": {
+      "avgPrice": 189,
+      "minPrice": 189,
+      "maxPrice": 189,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_JTR_2027-05": {
+      "avgPrice": 487,
+      "minPrice": 487,
+      "maxPrice": 487,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_ZRH_2027-01": {
+      "avgPrice": 256,
+      "minPrice": 256,
+      "maxPrice": 256,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_FRA_2027-04": {
+      "avgPrice": 181,
+      "minPrice": 181,
+      "maxPrice": 181,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_BRS_2027-05": {
+      "avgPrice": 260,
+      "minPrice": 260,
+      "maxPrice": 260,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_ORK_2027-04": {
+      "avgPrice": 301,
+      "minPrice": 301,
+      "maxPrice": 301,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_CDG_2027-02": {
+      "avgPrice": 229,
+      "minPrice": 229,
+      "maxPrice": 229,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_LGW_2027-02": {
+      "avgPrice": 196,
+      "minPrice": 196,
+      "maxPrice": 196,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_FCO_2027-03": {
+      "avgPrice": 268,
+      "minPrice": 268,
+      "maxPrice": 268,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_BCN_2027-03": {
+      "avgPrice": 267,
+      "minPrice": 267,
+      "maxPrice": 267,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_AMS_2027-02": {
+      "avgPrice": 276,
+      "minPrice": 276,
+      "maxPrice": 276,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_LIS_2027-04": {
+      "avgPrice": 340,
+      "minPrice": 340,
+      "maxPrice": 340,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_BER_2027-04": {
+      "avgPrice": 150,
+      "minPrice": 150,
+      "maxPrice": 150,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_PRG_2027-01": {
+      "avgPrice": 177,
+      "minPrice": 177,
+      "maxPrice": 177,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_MAD_2027-02": {
+      "avgPrice": 277,
+      "minPrice": 277,
+      "maxPrice": 277,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_ATH_2027-03": {
+      "avgPrice": 283,
+      "minPrice": 283,
+      "maxPrice": 283,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_IST_2027-01": {
+      "avgPrice": 228,
+      "minPrice": 228,
+      "maxPrice": 228,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_DUB_2027-03": {
+      "avgPrice": 258,
+      "minPrice": 258,
+      "maxPrice": 258,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_MXP_2027-02": {
+      "avgPrice": 204,
+      "minPrice": 204,
+      "maxPrice": 204,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_MUC_2027-03": {
+      "avgPrice": 296,
+      "minPrice": 296,
+      "maxPrice": 296,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_OPO_2027-01": {
+      "avgPrice": 286,
+      "minPrice": 286,
+      "maxPrice": 286,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_ZRH_2027-01": {
+      "avgPrice": 203,
+      "minPrice": 203,
+      "maxPrice": 203,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_NAP_2027-02": {
+      "avgPrice": 235,
+      "minPrice": 235,
+      "maxPrice": 235,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_MAN_2027-02": {
+      "avgPrice": 234,
+      "minPrice": 234,
+      "maxPrice": 234,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_BOD_2027-01": {
+      "avgPrice": 324,
+      "minPrice": 324,
+      "maxPrice": 324,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_VLC_2027-01": {
+      "avgPrice": 252,
+      "minPrice": 252,
+      "maxPrice": 252,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_KRK_2027-01": {
+      "avgPrice": 183,
+      "minPrice": 183,
+      "maxPrice": 183,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_NCE_2027-02": {
+      "avgPrice": 277,
+      "minPrice": 277,
+      "maxPrice": 277,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_HAM_2027-03": {
+      "avgPrice": 160,
+      "minPrice": 160,
+      "maxPrice": 160,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_WAW_2027-02": {
+      "avgPrice": 227,
+      "minPrice": 227,
+      "maxPrice": 227,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "GRZ_FAO_2027-01": {
+      "avgPrice": 252,
+      "minPrice": 252,
+      "maxPrice": 252,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_LTN_2027-02": {
+      "avgPrice": 55,
+      "minPrice": 55,
+      "maxPrice": 55,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_LIS_2027-02": {
+      "avgPrice": 194,
+      "minPrice": 194,
+      "maxPrice": 194,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_MAD_2027-02": {
+      "avgPrice": 171,
+      "minPrice": 171,
+      "maxPrice": 171,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_IST_2027-01": {
+      "avgPrice": 147,
+      "minPrice": 147,
+      "maxPrice": 147,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_OPO_2027-02": {
+      "avgPrice": 191,
+      "minPrice": 191,
+      "maxPrice": 191,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "LJU_VLC_2027-02": {
+      "avgPrice": 175,
+      "minPrice": 175,
+      "maxPrice": 175,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_LIS_2027-04": {
+      "avgPrice": 304,
+      "minPrice": 304,
+      "maxPrice": 304,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_SAW_2027-03": {
+      "avgPrice": 389,
+      "minPrice": 389,
+      "maxPrice": 389,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_FRA_2027-01": {
+      "avgPrice": 265,
+      "minPrice": 265,
+      "maxPrice": 265,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
+    },
+    "TRS_WAW_2027-01": {
+      "avgPrice": 311,
+      "minPrice": 311,
+      "maxPrice": 311,
+      "sampleCount": 1,
+      "bestPriceDate": "2026-12-15"
     }
   },
   "snapshots": [
@@ -6076,6 +6777,25 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-12&dateIn=2027-01-19&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=CRL",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TSF",
+      "destination": "BUD",
+      "cityTo": "Budapest",
+      "countryTo": "Hungary",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-11",
+      "returnDate": "2027-01-15",
+      "stayDays": 4,
+      "price": 30,
+      "stops": 0,
+      "durationMinutes": 80,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-11&dateIn=2027-01-15&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BUD",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -6119,20 +6839,20 @@
     {
       "date": "2026-12-15",
       "origin": "TSF",
-      "destination": "BUD",
-      "cityTo": "Budapest",
-      "countryTo": "Hungary",
+      "destination": "MRS",
+      "cityTo": "Marseille",
+      "countryTo": "France",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-11",
-      "returnDate": "2027-01-18",
-      "stayDays": 7,
-      "price": 31,
+      "departureDate": "2027-01-22",
+      "returnDate": "2027-01-25",
+      "stayDays": 3,
+      "price": 32,
       "stops": 0,
-      "durationMinutes": 80,
+      "durationMinutes": 85,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-11&dateIn=2027-01-18&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BUD",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-22&dateIn=2027-01-25&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=MRS",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -6142,35 +6862,35 @@
       "cityTo": "Paris",
       "countryTo": "France",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-17",
+      "departureDate": "2027-01-16",
       "returnDate": "2027-01-24",
-      "stayDays": 7,
+      "stayDays": 8,
       "price": 32,
       "stops": 0,
       "durationMinutes": 115,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-17&dateIn=2027-01-24&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BVA",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-16&dateIn=2027-01-24&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BVA",
       "provider": "RYANAIR_LIVE"
     },
     {
       "date": "2026-12-15",
       "origin": "TSF",
-      "destination": "MRS",
-      "cityTo": "Marseille",
-      "countryTo": "France",
+      "destination": "BER",
+      "cityTo": "Berlin",
+      "countryTo": "Germany",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-22",
-      "returnDate": "2027-01-25",
-      "stayDays": 3,
-      "price": 34,
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-02-07",
+      "stayDays": 9,
+      "price": 35,
       "stops": 0,
-      "durationMinutes": 85,
+      "durationMinutes": 95,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-22&dateIn=2027-01-25&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=MRS",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-29&dateIn=2027-02-07&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BER",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -6195,44 +6915,6 @@
     {
       "date": "2026-12-15",
       "origin": "TSF",
-      "destination": "AGP",
-      "cityTo": "Malaga",
-      "countryTo": "Spain",
-      "monthKey": "2027-01",
-      "departureDate": "2027-01-12",
-      "returnDate": "2027-01-17",
-      "stayDays": 5,
-      "price": 35,
-      "stops": 0,
-      "durationMinutes": 170,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-12&dateIn=2027-01-17&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=AGP",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TSF",
-      "destination": "BER",
-      "cityTo": "Berlin",
-      "countryTo": "Germany",
-      "monthKey": "2027-01",
-      "departureDate": "2027-01-29",
-      "returnDate": "2027-02-07",
-      "stayDays": 9,
-      "price": 37,
-      "stops": 0,
-      "durationMinutes": 95,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-29&dateIn=2027-02-07&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BER",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TSF",
       "destination": "OPO",
       "cityTo": "Porto",
       "countryTo": "Portugal",
@@ -6240,7 +6922,7 @@
       "departureDate": "2027-01-22",
       "returnDate": "2027-01-28",
       "stayDays": 6,
-      "price": 39,
+      "price": 37,
       "stops": 0,
       "durationMinutes": 115,
       "airlines": [
@@ -6252,20 +6934,20 @@
     {
       "date": "2026-12-15",
       "origin": "TSF",
-      "destination": "ALC",
-      "cityTo": "Alicante",
+      "destination": "AGP",
+      "cityTo": "Malaga",
       "countryTo": "Spain",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-08",
+      "departureDate": "2027-01-12",
       "returnDate": "2027-01-17",
-      "stayDays": 9,
-      "price": 42,
+      "stayDays": 5,
+      "price": 39,
       "stops": 0,
-      "durationMinutes": 140,
+      "durationMinutes": 170,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-08&dateIn=2027-01-17&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=ALC",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-12&dateIn=2027-01-17&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=AGP",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -6290,20 +6972,39 @@
     {
       "date": "2026-12-15",
       "origin": "TSF",
+      "destination": "ALC",
+      "cityTo": "Alicante",
+      "countryTo": "Spain",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-08",
+      "returnDate": "2027-01-17",
+      "stayDays": 9,
+      "price": 44,
+      "stops": 0,
+      "durationMinutes": 140,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-08&dateIn=2027-01-17&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=ALC",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TSF",
       "destination": "LPA",
       "cityTo": "Gran Canaria",
       "countryTo": "Spain",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-24",
-      "returnDate": "2027-01-27",
-      "stayDays": 3,
-      "price": 64,
+      "departureDate": "2027-01-26",
+      "returnDate": "2027-01-28",
+      "stayDays": 2,
+      "price": 62,
       "stops": 0,
       "durationMinutes": 215,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-24&dateIn=2027-01-27&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=LPA",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-26&dateIn=2027-01-28&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=LPA",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -6392,7 +7093,7 @@
       "departureDate": "2027-02-03",
       "returnDate": "2027-02-11",
       "stayDays": 8,
-      "price": 32,
+      "price": 33,
       "stops": 0,
       "durationMinutes": 95,
       "airlines": [
@@ -6879,25 +7580,6 @@
     {
       "date": "2026-12-15",
       "origin": "TSF",
-      "destination": "LIS",
-      "cityTo": "Lisbon",
-      "countryTo": "Portugal",
-      "monthKey": "2027-03",
-      "departureDate": "2027-03-15",
-      "returnDate": "2027-03-18",
-      "stayDays": 3,
-      "price": 74,
-      "stops": 0,
-      "durationMinutes": 130,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-03-15&dateIn=2027-03-18&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=LIS",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TSF",
       "destination": "BHX",
       "cityTo": "Birmingham",
       "countryTo": "United Kingdom",
@@ -6912,6 +7594,25 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-03-28&dateIn=2027-04-04&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BHX",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TSF",
+      "destination": "LIS",
+      "cityTo": "Lisbon",
+      "countryTo": "Portugal",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-15",
+      "returnDate": "2027-03-18",
+      "stayDays": 3,
+      "price": 75,
+      "stops": 0,
+      "durationMinutes": 130,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-03-15&dateIn=2027-03-18&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=LIS",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -7411,6 +8112,25 @@
     {
       "date": "2026-12-15",
       "origin": "TSF",
+      "destination": "BUD",
+      "cityTo": "Budapest",
+      "countryTo": "Hungary",
+      "monthKey": "2027-05",
+      "departureDate": "2027-05-25",
+      "returnDate": "2027-06-01",
+      "stayDays": 7,
+      "price": 70,
+      "stops": 0,
+      "durationMinutes": 80,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-25&dateIn=2027-06-01&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BUD",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TSF",
       "destination": "EMA",
       "cityTo": "East Midlands",
       "countryTo": "United Kingdom",
@@ -7463,25 +8183,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-04&dateIn=2027-05-11&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=OTP",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TSF",
-      "destination": "BUD",
-      "cityTo": "Budapest",
-      "countryTo": "Hungary",
-      "monthKey": "2027-05",
-      "departureDate": "2027-05-04",
-      "returnDate": "2027-05-06",
-      "stayDays": 2,
-      "price": 75,
-      "stops": 0,
-      "durationMinutes": 80,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-04&dateIn=2027-05-06&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BUD",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -7658,6 +8359,25 @@
     {
       "date": "2026-12-15",
       "origin": "TSF",
+      "destination": "BUD",
+      "cityTo": "Budapest",
+      "countryTo": "Hungary",
+      "monthKey": "2027-06",
+      "departureDate": "2027-06-01",
+      "returnDate": "2027-06-03",
+      "stayDays": 2,
+      "price": 63,
+      "stops": 0,
+      "durationMinutes": 80,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-01&dateIn=2027-06-03&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BUD",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TSF",
       "destination": "PMI",
       "cityTo": "Palma",
       "countryTo": "Spain",
@@ -7672,25 +8392,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-08&dateIn=2027-06-15&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=PMI",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TSF",
-      "destination": "BUD",
-      "cityTo": "Budapest",
-      "countryTo": "Hungary",
-      "monthKey": "2027-06",
-      "departureDate": "2027-06-01",
-      "returnDate": "2027-06-10",
-      "stayDays": 9,
-      "price": 69,
-      "stops": 0,
-      "durationMinutes": 80,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-01&dateIn=2027-06-10&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=BUD",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -8494,6 +9195,25 @@
     {
       "date": "2026-12-15",
       "origin": "TSF",
+      "destination": "EIN",
+      "cityTo": "Eindhoven",
+      "countryTo": "Netherlands",
+      "monthKey": "2027-08",
+      "departureDate": "2027-08-28",
+      "returnDate": "2027-09-01",
+      "stayDays": 4,
+      "price": 125,
+      "stops": 0,
+      "durationMinutes": 100,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-08-28&dateIn=2027-09-01&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=EIN",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TSF",
       "destination": "OTP",
       "cityTo": "Bucharest",
       "countryTo": "Romania",
@@ -8532,20 +9252,20 @@
     {
       "date": "2026-12-15",
       "origin": "TSF",
-      "destination": "EIN",
-      "cityTo": "Eindhoven",
-      "countryTo": "Netherlands",
+      "destination": "EMA",
+      "cityTo": "East Midlands",
+      "countryTo": "United Kingdom",
       "monthKey": "2027-08",
-      "departureDate": "2027-08-28",
-      "returnDate": "2027-09-01",
+      "departureDate": "2027-08-03",
+      "returnDate": "2027-08-07",
       "stayDays": 4,
-      "price": 134,
+      "price": 130,
       "stops": 0,
-      "durationMinutes": 100,
+      "durationMinutes": 75,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-08-28&dateIn=2027-09-01&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=EIN",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-08-03&dateIn=2027-08-07&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=EMA",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -8603,25 +9323,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-08-31&dateIn=2027-09-07&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=KGS",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TSF",
-      "destination": "EMA",
-      "cityTo": "East Midlands",
-      "countryTo": "United Kingdom",
-      "monthKey": "2027-08",
-      "departureDate": "2027-08-03",
-      "returnDate": "2027-08-07",
-      "stayDays": 4,
-      "price": 158,
-      "stops": 0,
-      "durationMinutes": 75,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-08-03&dateIn=2027-08-07&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=EMA",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -9467,8 +10168,8 @@
       "cityTo": "Bucharest",
       "countryTo": "Romania",
       "monthKey": "2027-12",
-      "departureDate": "2027-12-09",
-      "returnDate": "2027-12-16",
+      "departureDate": "2027-12-02",
+      "returnDate": "2027-12-09",
       "stayDays": 7,
       "price": 72,
       "stops": 0,
@@ -9476,7 +10177,7 @@
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-12-09&dateIn=2027-12-16&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=OTP",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-12-02&dateIn=2027-12-09&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=OTP",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -9496,6 +10197,25 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-12-01&dateIn=2027-12-09&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TSF&destinationIata=CRL",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "VCE",
+      "destination": "BRI",
+      "cityTo": "Bari",
+      "countryTo": "Italy",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-22",
+      "returnDate": "2027-01-26",
+      "stayDays": 4,
+      "price": 30,
+      "stops": 0,
+      "durationMinutes": 80,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-22&dateIn=2027-01-26&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BRI",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -9524,8 +10244,8 @@
       "cityTo": "Cagliari",
       "countryTo": "Italy",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-08",
-      "returnDate": "2027-01-15",
+      "departureDate": "2027-01-07",
+      "returnDate": "2027-01-14",
       "stayDays": 7,
       "price": 30,
       "stops": 0,
@@ -9533,7 +10253,7 @@
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-08&dateIn=2027-01-15&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=CAG",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-07&dateIn=2027-01-14&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=CAG",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -9562,8 +10282,8 @@
       "cityTo": "Krakow",
       "countryTo": "Poland",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-14",
-      "returnDate": "2027-01-21",
+      "departureDate": "2027-01-12",
+      "returnDate": "2027-01-19",
       "stayDays": 7,
       "price": 30,
       "stops": 0,
@@ -9571,7 +10291,7 @@
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-14&dateIn=2027-01-21&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=KRK",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-12&dateIn=2027-01-19&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=KRK",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -9629,25 +10349,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-04&dateIn=2027-01-11&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=NAP",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "VCE",
-      "destination": "BRI",
-      "cityTo": "Bari",
-      "countryTo": "Italy",
-      "monthKey": "2027-01",
-      "departureDate": "2027-01-12",
-      "returnDate": "2027-01-18",
-      "stayDays": 7,
-      "price": 31,
-      "stops": 0,
-      "durationMinutes": 80,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-12&dateIn=2027-01-18&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BRI",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -9714,16 +10415,16 @@
       "cityTo": "Barcelona",
       "countryTo": "Spain",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-13",
-      "returnDate": "2027-01-15",
-      "stayDays": 2,
-      "price": 37,
+      "departureDate": "2027-01-14",
+      "returnDate": "2027-01-21",
+      "stayDays": 7,
+      "price": 36,
       "stops": 0,
       "durationMinutes": 115,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-13&dateIn=2027-01-15&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BCN",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-14&dateIn=2027-01-21&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BCN",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -9755,7 +10456,7 @@
       "departureDate": "2027-01-25",
       "returnDate": "2027-01-29",
       "stayDays": 4,
-      "price": 42,
+      "price": 41,
       "stops": 0,
       "durationMinutes": 130,
       "airlines": [
@@ -9774,7 +10475,7 @@
       "departureDate": "2027-01-28",
       "returnDate": "2027-02-03",
       "stayDays": 6,
-      "price": 46,
+      "price": 44,
       "stops": 0,
       "durationMinutes": 85,
       "airlines": [
@@ -9831,7 +10532,7 @@
       "departureDate": "2027-01-29",
       "returnDate": "2027-02-06",
       "stayDays": 8,
-      "price": 68,
+      "price": 67,
       "stops": 0,
       "durationMinutes": 105,
       "airlines": [
@@ -9942,8 +10643,8 @@
       "cityTo": "Naples",
       "countryTo": "Italy",
       "monthKey": "2027-02",
-      "departureDate": "2027-02-11",
-      "returnDate": "2027-02-17",
+      "departureDate": "2027-02-10",
+      "returnDate": "2027-02-16",
       "stayDays": 6,
       "price": 32,
       "stops": 0,
@@ -9951,7 +10652,7 @@
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-11&dateIn=2027-02-17&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=NAP",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-10&dateIn=2027-02-16&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=NAP",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -10014,6 +10715,25 @@
     {
       "date": "2026-12-15",
       "origin": "VCE",
+      "destination": "BDS",
+      "cityTo": "Brindisi",
+      "countryTo": "Italy",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-01",
+      "returnDate": "2027-02-08",
+      "stayDays": 7,
+      "price": 34,
+      "stops": 0,
+      "durationMinutes": 85,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-01&dateIn=2027-02-08&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BDS",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "VCE",
       "destination": "MAN",
       "cityTo": "Manchester",
       "countryTo": "United Kingdom",
@@ -10047,25 +10767,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-14&dateIn=2027-02-21&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=REG",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "VCE",
-      "destination": "BDS",
-      "cityTo": "Brindisi",
-      "countryTo": "Italy",
-      "monthKey": "2027-02",
-      "departureDate": "2027-02-19",
-      "returnDate": "2027-02-25",
-      "stayDays": 6,
-      "price": 36,
-      "stops": 0,
-      "durationMinutes": 85,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-19&dateIn=2027-02-25&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BDS",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -10470,25 +11171,6 @@
     {
       "date": "2026-12-15",
       "origin": "VCE",
-      "destination": "EDI",
-      "cityTo": "Edinburgh",
-      "countryTo": "United Kingdom",
-      "monthKey": "2027-03",
-      "departureDate": "2027-03-06",
-      "returnDate": "2027-03-13",
-      "stayDays": 7,
-      "price": 54,
-      "stops": 0,
-      "durationMinutes": 105,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-03-06&dateIn=2027-03-13&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=EDI",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "VCE",
       "destination": "AGP",
       "cityTo": "Malaga",
       "countryTo": "Spain",
@@ -10503,6 +11185,25 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-03-03&dateIn=2027-03-10&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=AGP",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "VCE",
+      "destination": "EDI",
+      "cityTo": "Edinburgh",
+      "countryTo": "United Kingdom",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-06",
+      "returnDate": "2027-03-13",
+      "stayDays": 7,
+      "price": 55,
+      "stops": 0,
+      "durationMinutes": 105,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-03-06&dateIn=2027-03-13&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=EDI",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -10660,6 +11361,25 @@
     {
       "date": "2026-12-15",
       "origin": "VCE",
+      "destination": "BRI",
+      "cityTo": "Bari",
+      "countryTo": "Italy",
+      "monthKey": "2027-04",
+      "departureDate": "2027-04-26",
+      "returnDate": "2027-04-28",
+      "stayDays": 2,
+      "price": 49,
+      "stops": 0,
+      "durationMinutes": 80,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-04-26&dateIn=2027-04-28&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BRI",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "VCE",
       "destination": "BUD",
       "cityTo": "Budapest",
       "countryTo": "Hungary",
@@ -10674,25 +11394,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-04-09&dateIn=2027-04-14&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BUD",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "VCE",
-      "destination": "BRI",
-      "cityTo": "Bari",
-      "countryTo": "Italy",
-      "monthKey": "2027-04",
-      "departureDate": "2027-04-04",
-      "returnDate": "2027-04-11",
-      "stayDays": 7,
-      "price": 51,
-      "stops": 0,
-      "durationMinutes": 80,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-04-04&dateIn=2027-04-11&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BRI",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -11006,16 +11707,16 @@
       "cityTo": "Berlin",
       "countryTo": "Germany",
       "monthKey": "2027-04",
-      "departureDate": "2027-04-07",
-      "returnDate": "2027-04-13",
-      "stayDays": 6,
+      "departureDate": "2027-04-12",
+      "returnDate": "2027-04-17",
+      "stayDays": 5,
       "price": 96,
       "stops": 0,
       "durationMinutes": 100,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-04-07&dateIn=2027-04-13&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BER",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-04-12&dateIn=2027-04-17&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BER",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -11078,6 +11779,44 @@
     {
       "date": "2026-12-15",
       "origin": "VCE",
+      "destination": "BRI",
+      "cityTo": "Bari",
+      "countryTo": "Italy",
+      "monthKey": "2027-05",
+      "departureDate": "2027-05-07",
+      "returnDate": "2027-05-13",
+      "stayDays": 6,
+      "price": 46,
+      "stops": 0,
+      "durationMinutes": 80,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-07&dateIn=2027-05-13&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BRI",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "VCE",
+      "destination": "CTA",
+      "cityTo": "Catania",
+      "countryTo": "Italy",
+      "monthKey": "2027-05",
+      "departureDate": "2027-05-05",
+      "returnDate": "2027-05-13",
+      "stayDays": 9,
+      "price": 46,
+      "stops": 0,
+      "durationMinutes": 105,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-05&dateIn=2027-05-13&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=CTA",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "VCE",
       "destination": "NAP",
       "cityTo": "Naples",
       "countryTo": "Italy",
@@ -11111,6 +11850,25 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-10&dateIn=2027-05-18&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BCN",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "VCE",
+      "destination": "CAG",
+      "cityTo": "Cagliari",
+      "countryTo": "Italy",
+      "monthKey": "2027-05",
+      "departureDate": "2027-05-07",
+      "returnDate": "2027-05-15",
+      "stayDays": 8,
+      "price": 57,
+      "stops": 0,
+      "durationMinutes": 90,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-07&dateIn=2027-05-15&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=CAG",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -11173,58 +11931,20 @@
     {
       "date": "2026-12-15",
       "origin": "VCE",
-      "destination": "BRI",
-      "cityTo": "Bari",
-      "countryTo": "Italy",
+      "destination": "KRK",
+      "cityTo": "Krakow",
+      "countryTo": "Poland",
       "monthKey": "2027-05",
-      "departureDate": "2027-05-07",
-      "returnDate": "2027-05-13",
-      "stayDays": 6,
-      "price": 66,
+      "departureDate": "2027-05-18",
+      "returnDate": "2027-05-21",
+      "stayDays": 3,
+      "price": 65,
       "stops": 0,
-      "durationMinutes": 80,
+      "durationMinutes": 115,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-07&dateIn=2027-05-13&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BRI",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "VCE",
-      "destination": "CTA",
-      "cityTo": "Catania",
-      "countryTo": "Italy",
-      "monthKey": "2027-05",
-      "departureDate": "2027-05-05",
-      "returnDate": "2027-05-13",
-      "stayDays": 9,
-      "price": 66,
-      "stops": 0,
-      "durationMinutes": 105,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-05&dateIn=2027-05-13&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=CTA",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "VCE",
-      "destination": "CAG",
-      "cityTo": "Cagliari",
-      "countryTo": "Italy",
-      "monthKey": "2027-05",
-      "departureDate": "2027-05-07",
-      "returnDate": "2027-05-14",
-      "stayDays": 7,
-      "price": 69,
-      "stops": 0,
-      "durationMinutes": 90,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-07&dateIn=2027-05-14&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=CAG",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-18&dateIn=2027-05-21&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=KRK",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -11282,25 +12002,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-26&dateIn=2027-06-01&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=BER",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "VCE",
-      "destination": "KRK",
-      "cityTo": "Krakow",
-      "countryTo": "Poland",
-      "monthKey": "2027-05",
-      "departureDate": "2027-05-27",
-      "returnDate": "2027-05-30",
-      "stayDays": 4,
-      "price": 75,
-      "stops": 0,
-      "durationMinutes": 115,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-27&dateIn=2027-05-30&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=KRK",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -13704,8 +14405,8 @@
       "cityTo": "Catania",
       "countryTo": "Italy",
       "monthKey": "2027-11",
-      "departureDate": "2027-11-06",
-      "returnDate": "2027-11-14",
+      "departureDate": "2027-11-12",
+      "returnDate": "2027-11-20",
       "stayDays": 8,
       "price": 79,
       "stops": 0,
@@ -13713,7 +14414,7 @@
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-11-06&dateIn=2027-11-14&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=CTA",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-11-12&dateIn=2027-11-20&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=VCE&destinationIata=CTA",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -14141,16 +14842,16 @@
       "cityTo": "Charleroi",
       "countryTo": "Belgium",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-17",
-      "returnDate": "2027-01-22",
-      "stayDays": 5,
+      "departureDate": "2027-01-22",
+      "returnDate": "2027-01-29",
+      "stayDays": 7,
       "price": 30,
       "stops": 0,
       "durationMinutes": 105,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-17&dateIn=2027-01-22&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=CRL",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-22&dateIn=2027-01-29&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=CRL",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -14198,8 +14899,8 @@
       "cityTo": "Naples",
       "countryTo": "Italy",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-13",
-      "returnDate": "2027-01-21",
+      "departureDate": "2027-01-08",
+      "returnDate": "2027-01-16",
       "stayDays": 8,
       "price": 30,
       "stops": 0,
@@ -14207,7 +14908,26 @@
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-13&dateIn=2027-01-21&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=NAP",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-08&dateIn=2027-01-16&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=NAP",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "PMO",
+      "cityTo": "Palermo",
+      "countryTo": "Italy",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-17",
+      "returnDate": "2027-01-22",
+      "stayDays": 5,
+      "price": 30,
+      "stops": 0,
+      "durationMinutes": 95,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-17&dateIn=2027-01-22&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=PMO",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -14258,33 +14978,14 @@
       "departureDate": "2027-01-22",
       "returnDate": "2027-01-31",
       "stayDays": 9,
-      "price": 31,
+      "price": 30,
       "stops": 0,
-      "durationMinutes": 70,
+      "durationMinutes": 130,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-22&dateIn=2027-01-31&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=STN",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TRS",
-      "destination": "PMO",
-      "cityTo": "Palermo",
-      "countryTo": "Italy",
-      "monthKey": "2027-01",
-      "departureDate": "2027-01-31",
-      "returnDate": "2027-02-06",
-      "stayDays": 6,
-      "price": 31,
-      "stops": 0,
-      "durationMinutes": 95,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-31&dateIn=2027-02-06&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=PMO",
-      "provider": "RYANAIR_LIVE"
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
     },
     {
       "date": "2026-12-15",
@@ -14351,16 +15052,16 @@
       "countryTo": "Ireland",
       "monthKey": "2027-01",
       "departureDate": "2027-01-08",
-      "returnDate": "2027-01-15",
-      "stayDays": 7,
-      "price": 43,
+      "returnDate": "2027-01-11",
+      "stayDays": 3,
+      "price": 42,
       "stops": 0,
-      "durationMinutes": 110,
+      "durationMinutes": 170,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-08&dateIn=2027-01-15&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=DUB",
-      "provider": "RYANAIR_LIVE"
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
     },
     {
       "date": "2026-12-15",
@@ -14372,7 +15073,7 @@
       "departureDate": "2027-01-17",
       "returnDate": "2027-01-22",
       "stayDays": 5,
-      "price": 51,
+      "price": 50,
       "stops": 0,
       "durationMinutes": 175,
       "airlines": [
@@ -14391,7 +15092,7 @@
       "departureDate": "2027-01-01",
       "returnDate": "2027-01-04",
       "stayDays": 3,
-      "price": 93,
+      "price": 91,
       "stops": 0,
       "durationMinutes": 90,
       "airlines": [
@@ -14597,16 +15298,16 @@
       "cityTo": "Charleroi",
       "countryTo": "Belgium",
       "monthKey": "2027-02",
-      "departureDate": "2027-02-05",
+      "departureDate": "2027-02-07",
       "returnDate": "2027-02-12",
-      "stayDays": 7,
-      "price": 36,
+      "stayDays": 5,
+      "price": 35,
       "stops": 0,
       "durationMinutes": 105,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-05&dateIn=2027-02-12&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=CRL",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-07&dateIn=2027-02-12&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=CRL",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -15452,16 +16153,16 @@
       "cityTo": "Malaga",
       "countryTo": "Spain",
       "monthKey": "2027-04",
-      "departureDate": "2027-04-18",
-      "returnDate": "2027-04-25",
+      "departureDate": "2027-04-28",
+      "returnDate": "2027-05-05",
       "stayDays": 7,
-      "price": 70,
+      "price": 74,
       "stops": 0,
       "durationMinutes": 175,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-04-18&dateIn=2027-04-25&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=AGP",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-04-28&dateIn=2027-05-05&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=AGP",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -15547,16 +16248,16 @@
       "cityTo": "Krakow",
       "countryTo": "Poland",
       "monthKey": "2027-05",
-      "departureDate": "2027-05-04",
-      "returnDate": "2027-05-07",
-      "stayDays": 3,
+      "departureDate": "2027-05-23",
+      "returnDate": "2027-06-01",
+      "stayDays": 9,
       "price": 46,
       "stops": 0,
       "durationMinutes": 90,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-04&dateIn=2027-05-07&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=KRK",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-23&dateIn=2027-06-01&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=KRK",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -15567,15 +16268,15 @@
       "countryTo": "Italy",
       "monthKey": "2027-05",
       "departureDate": "2027-05-04",
-      "returnDate": "2027-05-12",
-      "stayDays": 8,
+      "returnDate": "2027-05-11",
+      "stayDays": 7,
       "price": 46,
       "stops": 0,
       "durationMinutes": 95,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-04&dateIn=2027-05-12&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=PMO",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-04&dateIn=2027-05-11&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=PMO",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -15657,6 +16358,25 @@
     {
       "date": "2026-12-15",
       "origin": "TRS",
+      "destination": "VLC",
+      "cityTo": "Valencia",
+      "countryTo": "Spain",
+      "monthKey": "2027-05",
+      "departureDate": "2027-05-18",
+      "returnDate": "2027-05-26",
+      "stayDays": 8,
+      "price": 65,
+      "stops": 0,
+      "durationMinutes": 135,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-18&dateIn=2027-05-26&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=VLC",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
       "destination": "AGP",
       "cityTo": "Malaga",
       "countryTo": "Spain",
@@ -15676,6 +16396,25 @@
     {
       "date": "2026-12-15",
       "origin": "TRS",
+      "destination": "BRI",
+      "cityTo": "Bari",
+      "countryTo": "Italy",
+      "monthKey": "2027-05",
+      "departureDate": "2027-05-05",
+      "returnDate": "2027-05-12",
+      "stayDays": 7,
+      "price": 67,
+      "stops": 0,
+      "durationMinutes": 80,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-05&dateIn=2027-05-12&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=BRI",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
       "destination": "BVA",
       "cityTo": "Paris",
       "countryTo": "France",
@@ -15690,25 +16429,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-31&dateIn=2027-06-07&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=BVA",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TRS",
-      "destination": "BRI",
-      "cityTo": "Bari",
-      "countryTo": "Italy",
-      "monthKey": "2027-05",
-      "departureDate": "2027-05-03",
-      "returnDate": "2027-05-12",
-      "stayDays": 9,
-      "price": 68,
-      "stops": 0,
-      "durationMinutes": 80,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-03&dateIn=2027-05-12&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=BRI",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -15785,25 +16505,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-11&dateIn=2027-05-15&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=STN",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TRS",
-      "destination": "VLC",
-      "cityTo": "Valencia",
-      "countryTo": "Spain",
-      "monthKey": "2027-05",
-      "departureDate": "2027-05-18",
-      "returnDate": "2027-05-26",
-      "stayDays": 8,
-      "price": 71,
-      "stops": 0,
-      "durationMinutes": 135,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-18&dateIn=2027-05-26&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=VLC",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -15923,6 +16624,25 @@
     {
       "date": "2026-12-15",
       "origin": "TRS",
+      "destination": "KRK",
+      "cityTo": "Krakow",
+      "countryTo": "Poland",
+      "monthKey": "2027-06",
+      "departureDate": "2027-06-13",
+      "returnDate": "2027-06-20",
+      "stayDays": 7,
+      "price": 55,
+      "stops": 0,
+      "durationMinutes": 90,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-13&dateIn=2027-06-20&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=KRK",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
       "destination": "MLA",
       "cityTo": "Malta",
       "countryTo": "Malta",
@@ -16013,25 +16733,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-08&dateIn=2027-06-17&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=BCN",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TRS",
-      "destination": "KRK",
-      "cityTo": "Krakow",
-      "countryTo": "Poland",
-      "monthKey": "2027-06",
-      "departureDate": "2027-06-01",
-      "returnDate": "2027-06-08",
-      "stayDays": 7,
-      "price": 66,
-      "stops": 0,
-      "durationMinutes": 90,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-01&dateIn=2027-06-08&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=KRK",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -16151,6 +16852,25 @@
     {
       "date": "2026-12-15",
       "origin": "TRS",
+      "destination": "BER",
+      "cityTo": "Berlin",
+      "countryTo": "Germany",
+      "monthKey": "2027-06",
+      "departureDate": "2027-06-01",
+      "returnDate": "2027-06-10",
+      "stayDays": 9,
+      "price": 79,
+      "stops": 0,
+      "durationMinutes": 90,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-01&dateIn=2027-06-10&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=BER",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
       "destination": "PRG",
       "cityTo": "Prague",
       "countryTo": "Czech Republic",
@@ -16241,25 +16961,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-15&dateIn=2027-06-22&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=CTA",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TRS",
-      "destination": "BER",
-      "cityTo": "Berlin",
-      "countryTo": "Germany",
-      "monthKey": "2027-06",
-      "departureDate": "2027-06-03",
-      "returnDate": "2027-06-12",
-      "stayDays": 9,
-      "price": 97,
-      "stops": 0,
-      "durationMinutes": 90,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-03&dateIn=2027-06-12&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=BER",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -16930,6 +17631,25 @@
     {
       "date": "2026-12-15",
       "origin": "TRS",
+      "destination": "OLB",
+      "cityTo": "Olbia",
+      "countryTo": "Italy",
+      "monthKey": "2027-08",
+      "departureDate": "2027-08-16",
+      "returnDate": "2027-08-18",
+      "stayDays": 2,
+      "price": 120,
+      "stops": 0,
+      "durationMinutes": 80,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-08-16&dateIn=2027-08-18&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=OLB",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
       "destination": "STN",
       "cityTo": "London",
       "countryTo": "United Kingdom",
@@ -16944,25 +17664,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-08-10&dateIn=2027-08-17&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=STN",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "TRS",
-      "destination": "OLB",
-      "cityTo": "Olbia",
-      "countryTo": "Italy",
-      "monthKey": "2027-08",
-      "departureDate": "2027-08-16",
-      "returnDate": "2027-08-18",
-      "stayDays": 2,
-      "price": 124,
-      "stops": 0,
-      "durationMinutes": 80,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-08-16&dateIn=2027-08-18&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=TRS&destinationIata=OLB",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -18070,25 +18771,6 @@
     {
       "date": "2026-12-15",
       "origin": "ZAG",
-      "destination": "FKB",
-      "cityTo": "Karlsruhe",
-      "countryTo": "Germany",
-      "monthKey": "2027-01",
-      "departureDate": "2027-01-22",
-      "returnDate": "2027-01-31",
-      "stayDays": 9,
-      "price": 31,
-      "stops": 0,
-      "durationMinutes": 95,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-22&dateIn=2027-01-31&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=FKB",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "ZAG",
       "destination": "BSL",
       "cityTo": "Basel",
       "countryTo": "Switzerland",
@@ -18103,6 +18785,25 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-18&dateIn=2027-01-23&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=BSL",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "FKB",
+      "cityTo": "Karlsruhe",
+      "countryTo": "Germany",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-22",
+      "returnDate": "2027-01-31",
+      "stayDays": 9,
+      "price": 32,
+      "stops": 0,
+      "durationMinutes": 95,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-22&dateIn=2027-01-31&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=FKB",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -18169,16 +18870,16 @@
       "cityTo": "Paris",
       "countryTo": "France",
       "monthKey": "2027-01",
-      "departureDate": "2027-01-25",
-      "returnDate": "2027-01-29",
-      "stayDays": 4,
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-02-07",
+      "stayDays": 9,
       "price": 42,
       "stops": 0,
       "durationMinutes": 130,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-25&dateIn=2027-01-29&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=BVA",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-01-29&dateIn=2027-02-07&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=BVA",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -18191,7 +18892,7 @@
       "departureDate": "2027-01-18",
       "returnDate": "2027-01-24",
       "stayDays": 6,
-      "price": 45,
+      "price": 47,
       "stops": 0,
       "durationMinutes": 115,
       "airlines": [
@@ -18210,7 +18911,7 @@
       "departureDate": "2027-01-30",
       "returnDate": "2027-02-06",
       "stayDays": 7,
-      "price": 52,
+      "price": 51,
       "stops": 0,
       "durationMinutes": 165,
       "airlines": [
@@ -18248,7 +18949,7 @@
       "departureDate": "2027-01-29",
       "returnDate": "2027-02-05",
       "stayDays": 7,
-      "price": 58,
+      "price": 61,
       "stops": 0,
       "durationMinutes": 125,
       "airlines": [
@@ -18267,7 +18968,7 @@
       "departureDate": "2027-01-29",
       "returnDate": "2027-01-31",
       "stayDays": 2,
-      "price": 62,
+      "price": 71,
       "stops": 0,
       "durationMinutes": 125,
       "airlines": [
@@ -18355,25 +19056,6 @@
     {
       "date": "2026-12-15",
       "origin": "ZAG",
-      "destination": "FKB",
-      "cityTo": "Karlsruhe",
-      "countryTo": "Germany",
-      "monthKey": "2027-02",
-      "departureDate": "2027-02-07",
-      "returnDate": "2027-02-12",
-      "stayDays": 5,
-      "price": 33,
-      "stops": 0,
-      "durationMinutes": 95,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-07&dateIn=2027-02-12&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=FKB",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "ZAG",
       "destination": "FCO",
       "cityTo": "Rome",
       "countryTo": "Italy",
@@ -18381,13 +19063,32 @@
       "departureDate": "2027-02-13",
       "returnDate": "2027-02-19",
       "stayDays": 6,
-      "price": 35,
+      "price": 34,
       "stops": 0,
       "durationMinutes": 85,
       "airlines": [
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-13&dateIn=2027-02-19&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=FCO",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "FKB",
+      "cityTo": "Karlsruhe",
+      "countryTo": "Germany",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-07",
+      "returnDate": "2027-02-12",
+      "stayDays": 5,
+      "price": 34,
+      "stops": 0,
+      "durationMinutes": 95,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-07&dateIn=2027-02-12&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=FKB",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -18549,16 +19250,16 @@
       "cityTo": "Malaga",
       "countryTo": "Spain",
       "monthKey": "2027-02",
-      "departureDate": "2027-02-07",
-      "returnDate": "2027-02-15",
-      "stayDays": 9,
+      "departureDate": "2027-02-03",
+      "returnDate": "2027-02-08",
+      "stayDays": 6,
       "price": 56,
       "stops": 0,
       "durationMinutes": 195,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-07&dateIn=2027-02-15&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=AGP",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-02-03&dateIn=2027-02-08&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=AGP",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -18571,7 +19272,7 @@
       "departureDate": "2027-02-28",
       "returnDate": "2027-03-06",
       "stayDays": 6,
-      "price": 62,
+      "price": 57,
       "stops": 0,
       "durationMinutes": 125,
       "airlines": [
@@ -18925,25 +19626,6 @@
     {
       "date": "2026-12-15",
       "origin": "ZAG",
-      "destination": "ACE",
-      "cityTo": "Lanzarote",
-      "countryTo": "Spain",
-      "monthKey": "2027-03",
-      "departureDate": "2027-03-13",
-      "returnDate": "2027-03-16",
-      "stayDays": 3,
-      "price": 92,
-      "stops": 0,
-      "durationMinutes": 225,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-03-13&dateIn=2027-03-16&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=ACE",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "ZAG",
       "destination": "PMO",
       "cityTo": "Palermo",
       "countryTo": "Italy",
@@ -18958,6 +19640,25 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-03-31&dateIn=2027-04-09&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=PMO",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "ACE",
+      "cityTo": "Lanzarote",
+      "countryTo": "Spain",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-13",
+      "returnDate": "2027-03-16",
+      "stayDays": 3,
+      "price": 99,
+      "stops": 0,
+      "durationMinutes": 225,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-03-13&dateIn=2027-03-16&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=ACE",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -19875,6 +20576,25 @@
     {
       "date": "2026-12-15",
       "origin": "ZAG",
+      "destination": "MAN",
+      "cityTo": "Manchester",
+      "countryTo": "United Kingdom",
+      "monthKey": "2027-06",
+      "departureDate": "2027-06-11",
+      "returnDate": "2027-06-18",
+      "stayDays": 7,
+      "price": 70,
+      "stops": 0,
+      "durationMinutes": 105,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-11&dateIn=2027-06-18&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=MAN",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
       "destination": "PFO",
       "cityTo": "Paphos",
       "countryTo": "Cyprus",
@@ -19946,25 +20666,6 @@
         "Ryanair"
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-01&dateIn=2027-06-09&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=PMO",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "ZAG",
-      "destination": "MAN",
-      "cityTo": "Manchester",
-      "countryTo": "United Kingdom",
-      "monthKey": "2027-06",
-      "departureDate": "2027-06-11",
-      "returnDate": "2027-06-14",
-      "stayDays": 3,
-      "price": 90,
-      "stops": 0,
-      "durationMinutes": 105,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-11&dateIn=2027-06-14&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=MAN",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -20050,16 +20751,16 @@
       "cityTo": "Dublin",
       "countryTo": "Ireland",
       "monthKey": "2027-06",
-      "departureDate": "2027-06-09",
-      "returnDate": "2027-06-15",
-      "stayDays": 6,
-      "price": 145,
+      "departureDate": "2027-06-02",
+      "returnDate": "2027-06-11",
+      "stayDays": 9,
+      "price": 123,
       "stops": 0,
       "durationMinutes": 125,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-09&dateIn=2027-06-15&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=DUB",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-02&dateIn=2027-06-11&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=ZAG&destinationIata=DUB",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -21763,7 +22464,7 @@
       "departureDate": "2027-11-24",
       "returnDate": "2027-12-01",
       "stayDays": 7,
-      "price": 134,
+      "price": 135,
       "stops": 0,
       "durationMinutes": 225,
       "airlines": [
@@ -22007,16 +22708,16 @@
       "cityTo": "Palma",
       "countryTo": "Spain",
       "monthKey": "2027-05",
-      "departureDate": "2027-05-11",
-      "returnDate": "2027-05-20",
-      "stayDays": 9,
-      "price": 94,
+      "departureDate": "2027-05-17",
+      "returnDate": "2027-05-24",
+      "stayDays": 7,
+      "price": 84,
       "stops": 0,
       "durationMinutes": 130,
       "airlines": [
         "Ryanair"
       ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-11&dateIn=2027-05-20&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=KLU&destinationIata=PMI",
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-05-17&dateIn=2027-05-24&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=KLU&destinationIata=PMI",
       "provider": "RYANAIR_LIVE"
     },
     {
@@ -22060,6 +22761,25 @@
     {
       "date": "2026-12-15",
       "origin": "KLU",
+      "destination": "PMI",
+      "cityTo": "Palma",
+      "countryTo": "Spain",
+      "monthKey": "2027-06",
+      "departureDate": "2027-06-05",
+      "returnDate": "2027-06-11",
+      "stayDays": 6,
+      "price": 91,
+      "stops": 0,
+      "durationMinutes": 130,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-05&dateIn=2027-06-11&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=KLU&destinationIata=PMI",
+      "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "KLU",
       "destination": "STN",
       "cityTo": "London",
       "countryTo": "United Kingdom",
@@ -22079,25 +22799,6 @@
     {
       "date": "2026-12-15",
       "origin": "KLU",
-      "destination": "PMI",
-      "cityTo": "Palma",
-      "countryTo": "Spain",
-      "monthKey": "2027-06",
-      "departureDate": "2027-06-12",
-      "returnDate": "2027-06-16",
-      "stayDays": 4,
-      "price": 99,
-      "stops": 0,
-      "durationMinutes": 130,
-      "airlines": [
-        "Ryanair"
-      ],
-      "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-06-12&dateIn=2027-06-16&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=KLU&destinationIata=PMI",
-      "provider": "RYANAIR_LIVE"
-    },
-    {
-      "date": "2026-12-15",
-      "origin": "KLU",
       "destination": "BDS",
       "cityTo": "Brindisi",
       "countryTo": "Italy",
@@ -22105,7 +22806,7 @@
       "departureDate": "2027-06-21",
       "returnDate": "2027-06-28",
       "stayDays": 7,
-      "price": 176,
+      "price": 177,
       "stops": 0,
       "durationMinutes": 95,
       "airlines": [
@@ -22352,7 +23053,7 @@
       "departureDate": "2027-09-28",
       "returnDate": "2027-10-05",
       "stayDays": 7,
-      "price": 201,
+      "price": 200,
       "stops": 0,
       "durationMinutes": 120,
       "airlines": [
@@ -22474,6 +23175,1944 @@
       ],
       "deepLink": "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2027-12-06&dateIn=2027-12-13&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&originIata=KLU&destinationIata=STN",
       "provider": "RYANAIR_LIVE"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "CDG",
+      "cityTo": "Paris",
+      "countryTo": "France",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-05",
+      "returnDate": "2027-02-07",
+      "stayDays": 2,
+      "price": 182,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "LTN",
+      "cityTo": "London",
+      "countryTo": "United Kingdom",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-22",
+      "returnDate": "2027-01-25",
+      "stayDays": 3,
+      "price": 66,
+      "stops": 0,
+      "durationMinutes": 140,
+      "airlines": [
+        "easyJet"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "FCO",
+      "cityTo": "Rome",
+      "countryTo": "Italy",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-15",
+      "returnDate": "2027-01-17",
+      "stayDays": 2,
+      "price": 165,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "BCN",
+      "cityTo": "Barcelona",
+      "countryTo": "Spain",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-25",
+      "returnDate": "2027-02-28",
+      "stayDays": 3,
+      "price": 105,
+      "stops": 0,
+      "durationMinutes": 125,
+      "airlines": [
+        "Vueling"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "AMS",
+      "cityTo": "Amsterdam",
+      "countryTo": "Netherlands",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-06",
+      "returnDate": "2027-02-08",
+      "stayDays": 2,
+      "price": 192,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "LIS",
+      "cityTo": "Lisbon",
+      "countryTo": "Portugal",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-28",
+      "returnDate": "2027-01-31",
+      "stayDays": 3,
+      "price": 194,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "BER",
+      "cityTo": "Berlin",
+      "countryTo": "Germany",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-11",
+      "returnDate": "2027-02-14",
+      "stayDays": 3,
+      "price": 173,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "PRG",
+      "cityTo": "Prague",
+      "countryTo": "Czechia",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-28",
+      "returnDate": "2027-01-31",
+      "stayDays": 3,
+      "price": 163,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "MAD",
+      "cityTo": "Madrid",
+      "countryTo": "Spain",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-24",
+      "stayDays": 3,
+      "price": 171,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "ATH",
+      "cityTo": "Athens",
+      "countryTo": "Greece",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-15",
+      "returnDate": "2027-01-17",
+      "stayDays": 2,
+      "price": 159,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "SAW",
+      "cityTo": "Istanbul",
+      "countryTo": "Türkiye",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-15",
+      "returnDate": "2027-01-17",
+      "stayDays": 2,
+      "price": 149,
+      "stops": 0,
+      "durationMinutes": 135,
+      "airlines": [
+        "Pegasus"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "BUD",
+      "cityTo": "Budapest",
+      "countryTo": "Hungary",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-14",
+      "returnDate": "2027-01-17",
+      "stayDays": 3,
+      "price": 174,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "DUB",
+      "cityTo": "Dublin",
+      "countryTo": "Ireland",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-18",
+      "returnDate": "2027-02-21",
+      "stayDays": 3,
+      "price": 176,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air France and KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "MXP",
+      "cityTo": "Milan",
+      "countryTo": "Italy",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-01-31",
+      "stayDays": 2,
+      "price": 154,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "MUC",
+      "cityTo": "Munich",
+      "countryTo": "Germany",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-16",
+      "returnDate": "2027-01-18",
+      "stayDays": 2,
+      "price": 179,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "OPO",
+      "cityTo": "Porto",
+      "countryTo": "Portugal",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-04",
+      "returnDate": "2027-03-08",
+      "stayDays": 4,
+      "price": 201,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "JMK",
+      "cityTo": "Mykonos",
+      "countryTo": "Greece",
+      "monthKey": "2027-05",
+      "departureDate": "2027-05-14",
+      "returnDate": "2027-05-17",
+      "stayDays": 3,
+      "price": 197,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "ZRH",
+      "cityTo": "Zürich",
+      "countryTo": "Switzerland",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-14",
+      "returnDate": "2027-01-17",
+      "stayDays": 3,
+      "price": 167,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "VLC",
+      "cityTo": "València",
+      "countryTo": "Spain",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-05",
+      "returnDate": "2027-03-07",
+      "stayDays": 2,
+      "price": 191,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "KRK",
+      "cityTo": "Kraków",
+      "countryTo": "Poland",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-28",
+      "returnDate": "2027-01-31",
+      "stayDays": 3,
+      "price": 148,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "NCE",
+      "cityTo": "Nice",
+      "countryTo": "France",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-30",
+      "returnDate": "2027-01-31",
+      "stayDays": 1,
+      "price": 165,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "HAM",
+      "cityTo": "Hamburg",
+      "countryTo": "Germany",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-04",
+      "returnDate": "2027-02-08",
+      "stayDays": 4,
+      "price": 162,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "FRA",
+      "cityTo": "Frankfurt am Main",
+      "countryTo": "Germany",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-04",
+      "returnDate": "2027-03-07",
+      "stayDays": 3,
+      "price": 181,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "MRS",
+      "cityTo": "Marseille",
+      "countryTo": "France",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-25",
+      "stayDays": 4,
+      "price": 185,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa, SWISS, and Lufthansa City Airlines"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "CGN",
+      "cityTo": "Cologne",
+      "countryTo": "Germany",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-04",
+      "returnDate": "2027-02-07",
+      "stayDays": 3,
+      "price": 157,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "WAW",
+      "cityTo": "Warsaw",
+      "countryTo": "Poland",
+      "monthKey": "2027-04",
+      "departureDate": "2027-04-01",
+      "returnDate": "2027-04-05",
+      "stayDays": 4,
+      "price": 176,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "FAO",
+      "cityTo": "Faro",
+      "countryTo": "Portugal",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-28",
+      "returnDate": "2027-02-04",
+      "stayDays": 7,
+      "price": 261,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "LIS",
+      "cityTo": "Lisbon",
+      "countryTo": "Portugal",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-25",
+      "returnDate": "2027-03-01",
+      "stayDays": 4,
+      "price": 197,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air France"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "STN",
+      "cityTo": "London",
+      "countryTo": "United Kingdom",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-02-01",
+      "stayDays": 3,
+      "price": 47,
+      "stops": 0,
+      "durationMinutes": 145,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "BCN",
+      "cityTo": "Barcelona",
+      "countryTo": "Spain",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-05",
+      "returnDate": "2027-03-07",
+      "stayDays": 2,
+      "price": 151,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "AMS",
+      "cityTo": "Amsterdam",
+      "countryTo": "Netherlands",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-30",
+      "returnDate": "2027-02-01",
+      "stayDays": 2,
+      "price": 190,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "BER",
+      "cityTo": "Berlin",
+      "countryTo": "Germany",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-23",
+      "returnDate": "2027-01-24",
+      "stayDays": 1,
+      "price": 151,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "LOT"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "PRG",
+      "cityTo": "Prague",
+      "countryTo": "Czechia",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-18",
+      "returnDate": "2027-02-21",
+      "stayDays": 3,
+      "price": 171,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "MAD",
+      "cityTo": "Madrid",
+      "countryTo": "Spain",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-01-31",
+      "stayDays": 2,
+      "price": 150,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "ATH",
+      "cityTo": "Athens",
+      "countryTo": "Greece",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-25",
+      "returnDate": "2027-03-01",
+      "stayDays": 4,
+      "price": 143,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Aegean and Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "IST",
+      "cityTo": "Istanbul",
+      "countryTo": "Türkiye",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-01-31",
+      "stayDays": 2,
+      "price": 172,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "VIE",
+      "cityTo": "Vienna",
+      "countryTo": "Austria",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-05",
+      "returnDate": "2027-02-07",
+      "stayDays": 2,
+      "price": 171,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "BUD",
+      "cityTo": "Budapest",
+      "countryTo": "Hungary",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-11",
+      "returnDate": "2027-02-14",
+      "stayDays": 3,
+      "price": 186,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti and Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "JTR",
+      "cityTo": "Santorini",
+      "countryTo": "Greece",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-12",
+      "returnDate": "2027-02-14",
+      "stayDays": 2,
+      "price": 230,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Aegean"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "MUC",
+      "cityTo": "Munich",
+      "countryTo": "Germany",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-11",
+      "returnDate": "2027-02-14",
+      "stayDays": 3,
+      "price": 128,
+      "stops": 0,
+      "durationMinutes": 65,
+      "airlines": [
+        "Air Dolomiti"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "OPO",
+      "cityTo": "Porto",
+      "countryTo": "Portugal",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-01-31",
+      "stayDays": 2,
+      "price": 209,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "SVQ",
+      "cityTo": "Seville",
+      "countryTo": "Spain",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-13",
+      "returnDate": "2027-03-14",
+      "stayDays": 1,
+      "price": 269,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Transavia and KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "JMK",
+      "cityTo": "Mykonos",
+      "countryTo": "Greece",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-08",
+      "returnDate": "2027-01-10",
+      "stayDays": 2,
+      "price": 328,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Aegean"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "ZRH",
+      "cityTo": "Zürich",
+      "countryTo": "Switzerland",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-24",
+      "stayDays": 3,
+      "price": 157,
+      "stops": 0,
+      "durationMinutes": 80,
+      "airlines": [
+        "Croatia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "BOD",
+      "cityTo": "Bordeaux",
+      "countryTo": "France",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-23",
+      "returnDate": "2027-01-24",
+      "stayDays": 1,
+      "price": 286,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air France and KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "VLC",
+      "cityTo": "València",
+      "countryTo": "Spain",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-13",
+      "returnDate": "2027-02-14",
+      "stayDays": 1,
+      "price": 188,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air France"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "KRK",
+      "cityTo": "Kraków",
+      "countryTo": "Poland",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-25",
+      "returnDate": "2027-03-28",
+      "stayDays": 3,
+      "price": 153,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "NCE",
+      "cityTo": "Nice",
+      "countryTo": "France",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-28",
+      "returnDate": "2027-01-31",
+      "stayDays": 3,
+      "price": 208,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia and KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "HAM",
+      "cityTo": "Hamburg",
+      "countryTo": "Germany",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-07",
+      "returnDate": "2027-01-10",
+      "stayDays": 3,
+      "price": 210,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti, Lufthansa, and Austrian"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "FRA",
+      "cityTo": "Frankfurt am Main",
+      "countryTo": "Germany",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-04",
+      "returnDate": "2027-03-07",
+      "stayDays": 3,
+      "price": 179,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia and Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "MRS",
+      "cityTo": "Marseille",
+      "countryTo": "France",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-25",
+      "returnDate": "2027-03-01",
+      "stayDays": 4,
+      "price": 206,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti, Lufthansa, and Lufthansa City Airlines"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "BRS",
+      "cityTo": "Bristol",
+      "countryTo": "United Kingdom",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-07",
+      "returnDate": "2027-01-11",
+      "stayDays": 4,
+      "price": 286,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "WMI",
+      "cityTo": "Warsaw",
+      "countryTo": "Poland",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-16",
+      "returnDate": "2027-01-18",
+      "stayDays": 2,
+      "price": 34,
+      "stops": 0,
+      "durationMinutes": 100,
+      "airlines": [
+        "Ryanair"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "ORK",
+      "cityTo": "Cork",
+      "countryTo": "Ireland",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-30",
+      "returnDate": "2027-02-01",
+      "stayDays": 2,
+      "price": 286,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "ZAG",
+      "destination": "FAO",
+      "cityTo": "Faro",
+      "countryTo": "Portugal",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-23",
+      "returnDate": "2027-01-25",
+      "stayDays": 2,
+      "price": 199,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Transavia and KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "FCO",
+      "cityTo": "Rome",
+      "countryTo": "Italy",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-24",
+      "stayDays": 3,
+      "price": 122,
+      "stops": 0,
+      "durationMinutes": 70,
+      "airlines": [
+        "ITA"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "AMS",
+      "cityTo": "Amsterdam",
+      "countryTo": "Netherlands",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-04",
+      "returnDate": "2027-02-08",
+      "stayDays": 4,
+      "price": 219,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "ITA"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "LIS",
+      "cityTo": "Lisbon",
+      "countryTo": "Portugal",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-14",
+      "returnDate": "2027-01-17",
+      "stayDays": 3,
+      "price": 352,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "ITA and Tap Air Portugal"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "VIE",
+      "cityTo": "Vienna",
+      "countryTo": "Austria",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-14",
+      "returnDate": "2027-01-18",
+      "stayDays": 4,
+      "price": 233,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "ITA and Austrian"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "BUD",
+      "cityTo": "Budapest",
+      "countryTo": "Hungary",
+      "monthKey": "2027-06",
+      "departureDate": "2027-06-11",
+      "returnDate": "2027-06-14",
+      "stayDays": 3,
+      "price": 189,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti and Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "JTR",
+      "cityTo": "Santorini",
+      "countryTo": "Greece",
+      "monthKey": "2027-05",
+      "departureDate": "2027-05-01",
+      "returnDate": "2027-05-02",
+      "stayDays": 1,
+      "price": 487,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Discover Airlines and Air Dolomiti"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "ZRH",
+      "cityTo": "Zürich",
+      "countryTo": "Switzerland",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-07",
+      "returnDate": "2027-01-10",
+      "stayDays": 3,
+      "price": 256,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "ITA"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "FRA",
+      "cityTo": "Frankfurt am Main",
+      "countryTo": "Germany",
+      "monthKey": "2027-04",
+      "departureDate": "2027-04-01",
+      "returnDate": "2027-04-04",
+      "stayDays": 3,
+      "price": 181,
+      "stops": 0,
+      "durationMinutes": 90,
+      "airlines": [
+        "Air Dolomiti"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "BRS",
+      "cityTo": "Bristol",
+      "countryTo": "United Kingdom",
+      "monthKey": "2027-05",
+      "departureDate": "2027-05-20",
+      "returnDate": "2027-05-24",
+      "stayDays": 4,
+      "price": 260,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Discover Airlines and Air Dolomiti"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "ORK",
+      "cityTo": "Cork",
+      "countryTo": "Ireland",
+      "monthKey": "2027-04",
+      "departureDate": "2027-04-01",
+      "returnDate": "2027-04-05",
+      "stayDays": 4,
+      "price": 301,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti and Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "CDG",
+      "cityTo": "Paris",
+      "countryTo": "France",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-25",
+      "returnDate": "2027-02-28",
+      "stayDays": 3,
+      "price": 229,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "LGW",
+      "cityTo": "London",
+      "countryTo": "United Kingdom",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-26",
+      "returnDate": "2027-03-01",
+      "stayDays": 3,
+      "price": 196,
+      "stops": 0,
+      "durationMinutes": 125,
+      "airlines": [
+        "British Airways"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "FCO",
+      "cityTo": "Rome",
+      "countryTo": "Italy",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-04",
+      "returnDate": "2027-03-08",
+      "stayDays": 4,
+      "price": 268,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "BCN",
+      "cityTo": "Barcelona",
+      "countryTo": "Spain",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-05",
+      "returnDate": "2027-03-08",
+      "stayDays": 3,
+      "price": 267,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "AMS",
+      "cityTo": "Amsterdam",
+      "countryTo": "Netherlands",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-18",
+      "returnDate": "2027-02-21",
+      "stayDays": 3,
+      "price": 276,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "LIS",
+      "cityTo": "Lisbon",
+      "countryTo": "Portugal",
+      "monthKey": "2027-04",
+      "departureDate": "2027-04-08",
+      "returnDate": "2027-04-12",
+      "stayDays": 4,
+      "price": 340,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "BER",
+      "cityTo": "Berlin",
+      "countryTo": "Germany",
+      "monthKey": "2027-04",
+      "departureDate": "2027-04-22",
+      "returnDate": "2027-04-26",
+      "stayDays": 4,
+      "price": 150,
+      "stops": 0,
+      "durationMinutes": 75,
+      "airlines": [
+        "Eurowings"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "PRG",
+      "cityTo": "Prague",
+      "countryTo": "Czechia",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-24",
+      "stayDays": 3,
+      "price": 177,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "MAD",
+      "cityTo": "Madrid",
+      "countryTo": "Spain",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-13",
+      "returnDate": "2027-02-14",
+      "stayDays": 1,
+      "price": 277,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa and SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "ATH",
+      "cityTo": "Athens",
+      "countryTo": "Greece",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-05",
+      "returnDate": "2027-03-07",
+      "stayDays": 2,
+      "price": 283,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa and SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "IST",
+      "cityTo": "Istanbul",
+      "countryTo": "Türkiye",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-30",
+      "returnDate": "2027-01-31",
+      "stayDays": 1,
+      "price": 228,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "DUB",
+      "cityTo": "Dublin",
+      "countryTo": "Ireland",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-06",
+      "returnDate": "2027-03-07",
+      "stayDays": 1,
+      "price": 258,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa and SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "MXP",
+      "cityTo": "Milan",
+      "countryTo": "Italy",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-27",
+      "returnDate": "2027-03-01",
+      "stayDays": 2,
+      "price": 204,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "MUC",
+      "cityTo": "Munich",
+      "countryTo": "Germany",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-19",
+      "returnDate": "2027-03-21",
+      "stayDays": 2,
+      "price": 296,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti, Lufthansa, and SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "OPO",
+      "cityTo": "Porto",
+      "countryTo": "Portugal",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-24",
+      "stayDays": 3,
+      "price": 286,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "ZRH",
+      "cityTo": "Zürich",
+      "countryTo": "Switzerland",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-14",
+      "returnDate": "2027-01-17",
+      "stayDays": 3,
+      "price": 203,
+      "stops": 0,
+      "durationMinutes": 75,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "NAP",
+      "cityTo": "Naples",
+      "countryTo": "Italy",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-04",
+      "returnDate": "2027-02-07",
+      "stayDays": 3,
+      "price": 235,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "MAN",
+      "cityTo": "Manchester",
+      "countryTo": "United Kingdom",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-25",
+      "returnDate": "2027-02-28",
+      "stayDays": 3,
+      "price": 234,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti, Lufthansa, and Lufthansa City Airlines"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "BOD",
+      "cityTo": "Bordeaux",
+      "countryTo": "France",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-24",
+      "stayDays": 3,
+      "price": 324,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "VLC",
+      "cityTo": "València",
+      "countryTo": "Spain",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-28",
+      "returnDate": "2027-02-01",
+      "stayDays": 4,
+      "price": 252,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa and Lufthansa City Airlines"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "KRK",
+      "cityTo": "Kraków",
+      "countryTo": "Poland",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-28",
+      "returnDate": "2027-01-31",
+      "stayDays": 3,
+      "price": 183,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti and Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "NCE",
+      "cityTo": "Nice",
+      "countryTo": "France",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-05",
+      "returnDate": "2027-02-07",
+      "stayDays": 2,
+      "price": 277,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "HAM",
+      "cityTo": "Hamburg",
+      "countryTo": "Germany",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-26",
+      "returnDate": "2027-03-28",
+      "stayDays": 2,
+      "price": 160,
+      "stops": 0,
+      "durationMinutes": 90,
+      "airlines": [
+        "Eurowings"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "WAW",
+      "cityTo": "Warsaw",
+      "countryTo": "Poland",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-04",
+      "returnDate": "2027-02-07",
+      "stayDays": 3,
+      "price": 227,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "GRZ",
+      "destination": "FAO",
+      "cityTo": "Faro",
+      "countryTo": "Portugal",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-24",
+      "stayDays": 3,
+      "price": 252,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "CDG",
+      "cityTo": "Paris",
+      "countryTo": "France",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-04",
+      "returnDate": "2027-02-10",
+      "stayDays": 6,
+      "price": 166,
+      "stops": 0,
+      "durationMinutes": 120,
+      "airlines": [
+        "Air France"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "LTN",
+      "cityTo": "London",
+      "countryTo": "United Kingdom",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-26",
+      "returnDate": "2027-03-07",
+      "stayDays": 9,
+      "price": 55,
+      "stops": 0,
+      "durationMinutes": 140,
+      "airlines": [
+        "easyJet"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "AMS",
+      "cityTo": "Amsterdam",
+      "countryTo": "Netherlands",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-05",
+      "returnDate": "2027-02-11",
+      "stayDays": 6,
+      "price": 202,
+      "stops": 0,
+      "durationMinutes": 115,
+      "airlines": [
+        "KLM"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "LIS",
+      "cityTo": "Lisbon",
+      "countryTo": "Portugal",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-06",
+      "returnDate": "2027-02-14",
+      "stayDays": 8,
+      "price": 194,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "MAD",
+      "cityTo": "Madrid",
+      "countryTo": "Spain",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-19",
+      "returnDate": "2027-02-25",
+      "stayDays": 6,
+      "price": 171,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "IST",
+      "cityTo": "Istanbul",
+      "countryTo": "Türkiye",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-07",
+      "returnDate": "2027-01-16",
+      "stayDays": 9,
+      "price": 147,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "OPO",
+      "cityTo": "Porto",
+      "countryTo": "Portugal",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-28",
+      "returnDate": "2027-03-09",
+      "stayDays": 9,
+      "price": 191,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "SWISS"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "LJU",
+      "destination": "VLC",
+      "cityTo": "València",
+      "countryTo": "Spain",
+      "monthKey": "2027-02",
+      "departureDate": "2027-02-25",
+      "returnDate": "2027-03-04",
+      "stayDays": 7,
+      "price": 175,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air France and Air Serbia"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "LIS",
+      "cityTo": "Lisbon",
+      "countryTo": "Portugal",
+      "monthKey": "2027-04",
+      "departureDate": "2027-04-23",
+      "returnDate": "2027-05-02",
+      "stayDays": 9,
+      "price": 304,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "Air Dolomiti and Lufthansa"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "SAW",
+      "cityTo": "Istanbul",
+      "countryTo": "Türkiye",
+      "monthKey": "2027-03",
+      "departureDate": "2027-03-04",
+      "returnDate": "2027-03-11",
+      "stayDays": 7,
+      "price": 389,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "ITA and Pegasus"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "FRA",
+      "cityTo": "Frankfurt am Main",
+      "countryTo": "Germany",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-14",
+      "returnDate": "2027-01-21",
+      "stayDays": 7,
+      "price": 265,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "ITA"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
+    },
+    {
+      "date": "2026-12-15",
+      "origin": "TRS",
+      "destination": "WAW",
+      "cityTo": "Warsaw",
+      "countryTo": "Poland",
+      "monthKey": "2027-01",
+      "departureDate": "2027-01-28",
+      "returnDate": "2027-02-04",
+      "stayDays": 7,
+      "price": 311,
+      "stops": 1,
+      "durationMinutes": null,
+      "airlines": [
+        "ITA and LOT"
+      ],
+      "deepLink": "",
+      "provider": "GOOGLE_FLIGHTS"
     }
   ]
 }
