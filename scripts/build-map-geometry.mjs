@@ -39,6 +39,20 @@ function clipRing(ring) {
   return pts;
 }
 
+// Obroči čez 180. poldnevnik (Rusija) skočijo s +180 na -180. Brez poravnave
+// bi se zaprli z vodoravno črto čez ves zemljevid.
+function unwrapRing(ring) {
+  let shift = 0;
+  return ring.map(([lon, lat], i) => {
+    if (i > 0) {
+      const step = lon - ring[i - 1][0];
+      if (step > 180) shift -= 360;
+      else if (step < -180) shift += 360;
+    }
+    return [lon + shift, lat];
+  });
+}
+
 // Evropa na 0,01 stopinje natančno, oddaljeni kraji le grobo (manjša datoteka)
 const isDetailed = (lon, lat) => lon > -26 && lon < 43 && lat > 26.5 && lat < 71.5;
 
@@ -62,7 +76,10 @@ const geometries = landGeo.type === 'FeatureCollection' ? landGeo.features.map((
 const land = geometries
   .flatMap((g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates))
   .flat()
-  .map((ring) => round(clipRing(ring)))
+  .flatMap((ring) => {
+    const whole = unwrapRing(ring);
+    return [-360, 0, 360].map((shift) => round(clipRing(whole.map(([lon, lat]) => [lon + shift, lat]))));
+  })
   .filter((ring) => ring.length >= 3);
 
 const borders = [];
