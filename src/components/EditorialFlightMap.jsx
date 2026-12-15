@@ -1,155 +1,134 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import {
   Compass,
   ExternalLink,
   Maximize2,
   Minimize2,
   MapPin,
-  Heart
+  Heart,
+  Plus,
+  Minus,
+  LocateFixed
 } from 'lucide-react';
 import {
   ORIGIN_AIRPORTS,
   formatShortDateSi
 } from '../data/flightEngine';
+import mapGeometry from '../data/mapGeometry.json';
 
-// Natančni geografski poligoni Evrope v realnih [lon, lat] koordinatah,
-// da vsako letališče pade natančno na pravo obalo ali otok.
-const EUROPE_GEO_POLYGONS = [
-  // Celinska Evropa (Iberija -> Francija -> Beneluks -> Danska -> Baltik -> Balkan -> Grčija -> Italija)
-  [
-    [-9.5, 37.0], [-9.3, 38.8], [-8.9, 41.9], [-9.3, 43.0], [-7.8, 43.7], [-1.8, 43.4],
-    [-1.2, 44.7], [-1.2, 46.2], [-2.5, 47.5], [-4.7, 48.4], [-1.6, 48.7], [-1.9, 49.7],
-    [0.2, 49.5], [1.6, 50.9], [3.4, 51.4], [4.3, 52.1], [4.8, 53.0], [7.2, 53.4],
-    [8.6, 54.0], [8.2, 55.5], [8.6, 57.1], [10.6, 57.7], [10.5, 55.4], [12.1, 54.5],
-    [14.2, 54.0], [16.5, 54.5], [18.7, 54.6], [20.5, 54.8], [21.1, 56.0], [21.8, 57.6],
-    [24.2, 57.9], [24.7, 59.4], [28.0, 59.6], [32.0, 59.0], [35.5, 55.0], [35.5, 47.0],
-    [31.0, 46.4], [29.7, 45.2], [28.6, 44.2], [27.9, 43.2], [28.0, 42.0], [29.0, 41.2],
-    [26.2, 40.4], [26.0, 40.9], [24.4, 40.8], [23.0, 40.5], [22.7, 39.4], [23.9, 38.0],
-    [23.2, 37.5], [22.4, 36.5], [21.3, 37.0], [21.6, 38.2], [20.5, 39.2], [19.4, 40.4],
-    [19.5, 41.8], [18.1, 42.6], [16.4, 43.5], [15.2, 44.1], [14.5, 45.3], [13.6, 45.5],
-    [13.8, 45.8], [13.1, 45.7], [12.3, 45.4], [12.3, 44.5], [13.5, 43.6], [14.4, 42.3],
-    [16.1, 41.9], [16.9, 41.1], [18.4, 40.1], [18.0, 39.9], [17.1, 40.5], [16.5, 39.1],
-    [15.6, 38.1], [15.9, 38.9], [14.8, 40.6], [14.2, 40.8], [12.9, 41.3], [12.2, 41.8],
-    [11.1, 42.4], [10.3, 43.7], [8.9, 44.4], [7.5, 43.8], [6.6, 43.2], [5.4, 43.3],
-    [3.5, 43.3], [3.2, 42.4], [2.1, 41.3], [0.8, 40.7], [-0.3, 39.5], [0.1, 38.8],
-    [-0.6, 38.2], [-0.9, 37.6], [-2.2, 36.8], [-4.5, 36.7], [-5.6, 36.0], [-6.3, 36.5],
-    [-7.4, 37.2]
-  ],
-  // Velika Britanija
-  [
-    [-5.7, 50.1], [-5.0, 50.8], [-3.1, 51.4], [-4.9, 51.7], [-4.2, 52.5], [-4.5, 53.3],
-    [-3.1, 53.4], [-3.6, 54.7], [-5.0, 55.0], [-5.6, 56.5], [-6.2, 57.5], [-5.0, 58.6],
-    [-3.1, 58.6], [-3.8, 57.8], [-1.8, 57.5], [-2.5, 56.2], [-3.2, 56.0], [-1.5, 55.0],
-    [-0.4, 54.3], [0.1, 53.5], [1.7, 52.7], [1.4, 51.3], [0.3, 50.8], [-1.4, 50.7],
-    [-3.5, 50.3]
-  ],
-  // Irska
-  [
-    [-9.9, 51.6], [-10.2, 52.2], [-9.9, 53.5], [-8.4, 55.2], [-6.2, 55.2], [-5.5, 54.4],
-    [-6.1, 53.4], [-6.0, 52.9], [-6.4, 52.2], [-8.2, 51.8]
-  ],
-  // Skandinavija (Norveška + Švedska + Finska)
-  [
-    [5.1, 61.5], [5.0, 59.0], [7.2, 58.0], [10.4, 59.2], [10.8, 59.9], [11.2, 58.9],
-    [12.7, 56.0], [12.9, 55.4], [14.3, 55.4], [16.4, 56.7], [18.2, 59.3], [17.5, 60.8],
-    [20.2, 63.6], [23.5, 65.5], [25.0, 65.0], [21.5, 61.5], [22.3, 60.4], [24.9, 60.1],
-    [28.5, 60.6], [30.0, 63.5], [16.0, 64.0]
-  ],
-  // Sicilija
-  [
-    [12.4, 37.8], [13.3, 38.2], [15.6, 38.3], [15.1, 37.5], [15.3, 37.1], [15.1, 36.7],
-    [13.6, 37.2]
-  ],
-  // Sardinija
-  [
-    [8.2, 41.1], [9.5, 41.2], [9.7, 40.0], [9.5, 39.1], [8.9, 39.0], [8.4, 39.1], [8.3, 40.5]
-  ],
-  // Korzika
-  [
-    [8.6, 42.6], [9.4, 43.0], [9.5, 42.0], [9.2, 41.4], [8.7, 41.8]
-  ],
-  // Majorka & Baleari
-  [
-    [2.3, 39.6], [3.2, 39.9], [3.5, 39.7], [3.0, 39.3], [2.5, 39.5]
-  ],
-  // Malta
-  [
-    [14.3, 35.95], [14.58, 35.92], [14.55, 35.8], [14.35, 35.82]
-  ],
-  // Kreta
-  [
-    [23.5, 35.5], [24.8, 35.4], [26.3, 35.2], [25.8, 35.0], [23.6, 35.2]
-  ],
-  // Ciper
-  [
-    [32.3, 35.1], [33.4, 35.35], [34.5, 35.6], [34.0, 34.95], [33.0, 34.6], [32.4, 34.75]
-  ],
-  // Anatolija / Turčija & Bližnji vzhod
-  [
-    [26.2, 40.0], [29.0, 41.1], [32.5, 41.8], [36.0, 41.3], [36.5, 36.5], [35.5, 31.0],
-    [32.5, 36.1], [30.4, 36.3], [27.4, 37.0], [26.6, 38.5]
-  ],
-  // Islandija
-  [
-    [-24.2, 63.8], [-22.6, 64.0], [-21.8, 65.5], [-18.5, 66.2], [-14.0, 65.3],
-    [-14.5, 64.2], [-19.0, 63.4], [-22.8, 63.8]
-  ],
-  // Madeira
-  [
-    [-17.25, 32.82], [-16.68, 32.75], [-16.75, 32.64], [-17.2, 32.72]
-  ],
-  // Kanarski otoki (Tenerife, Gran Canaria, Fuerteventura, Lanzarote)
-  [
-    [-16.9, 28.35], [-16.15, 28.55], [-16.4, 28.0], [-16.85, 28.05]
-  ],
-  [
-    [-15.85, 28.15], [-15.35, 28.12], [-15.4, 27.75], [-15.8, 27.82]
-  ],
-  [
-    [-14.5, 28.05], [-13.82, 28.72], [-13.85, 28.2], [-14.35, 28.02]
-  ],
-  [
-    [-13.88, 29.22], [-13.42, 29.18], [-13.55, 28.85], [-13.85, 28.88]
-  ],
-  // Maroko & severna Afrika
-  [
-    [-11.5, 28.5], [-9.8, 31.5], [-7.6, 33.6], [-5.8, 35.8], [-2.2, 35.1],
-    [3.0, 36.8], [10.2, 36.9], [11.0, 33.5], [10.0, 27.5], [-11.5, 27.5]
-  ]
-];
-
+// Hitri pogledi: 'fit' samodejno zajame VSE prikazane destinacije
 const VIEW_REGIONS = [
-  { id: 'europe', label: 'Evropa', viewBox: '240 120 1120 620' },
-  { id: 'all', label: ' Vse + Kanarci & Islandija', viewBox: '0 0 1440 820' },
-  { id: 'med', label: 'Sredozemlje & otoki', viewBox: '310 420 1040 340' },
-  { id: 'alps', label: 'Regija Alpe–Jadran', viewBox: '630 340 430 265' }
+  { id: 'fit', label: 'Vse destinacije' },
+  { id: 'europe', label: 'Evropa', bounds: { minLat: 35, maxLat: 60.5, minLon: -10.5, maxLon: 30 } },
+  { id: 'med', label: 'Sredozemlje & otoki', bounds: { minLat: 34.3, maxLat: 45.8, minLon: -6, maxLon: 35 } },
+  { id: 'atlantic', label: 'Kanarci, Madeira & Islandija', bounds: { minLat: 27.4, maxLat: 66, minLon: -25, maxLon: -1 } },
+  { id: 'alps', label: 'Regija Alpe–Jadran', bounds: { minLat: 44.6, maxLat: 47.8, minLon: 11.2, maxLon: 17.2 } }
 ];
 
-// Razširjena kartografska projekcija (-24.5°W do 37°E, 27.2°N do 66.2°N)
+const BASE_VIEW = { x: 0, y: 0, w: 1800, h: 1200 };
+const MIN_VIEW_W = 110;
+const MAX_VIEW_W = 4600;
+
+// Izračun viewBoxa, ki zajame vse točke in se prilagodi razmerju platna
+function fitViewToPoints(points, aspect, pad, labelRoom) {
+  if (!points.length) return { ...BASE_VIEW };
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  points.forEach((p) => {
+    minX = Math.min(minX, p.x);
+    minY = Math.min(minY, p.y);
+    maxX = Math.max(maxX, p.x);
+    maxY = Math.max(maxY, p.y);
+  });
+  minX -= pad;
+  minY -= pad + 14;
+  maxX += pad + labelRoom;
+  maxY += pad;
+  let w = Math.max(maxX - minX, 220);
+  let h = Math.max(maxY - minY, 140);
+  const safeAspect = Number.isFinite(aspect) && aspect > 0.3 ? aspect : 1.8;
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  if (w / h > safeAspect) h = w / safeAspect;
+  else w = h * safeAspect;
+  return { x: cx - w / 2, y: cy - h / 2, w, h };
+}
+
+function shortCityName(name) {
+  return String(name || '')
+    .replace(/\s*\(.*?\)\s*/g, ' ')
+    .replace(/\s*\/.*$/, '')
+    .trim();
+}
+
+function rectsOverlap(r, list, margin) {
+  return list.some(
+    (o) =>
+      r.x < o.x + o.w + margin &&
+      r.x + r.w + margin > o.x &&
+      r.y < o.y + o.h + margin &&
+      r.y + r.h + margin > o.y
+  );
+}
+
+// Mercatorjeva projekcija: ohranja oblike držav in ne reže točk na robu (npr. Dubaj, Azori)
+const UNITS_PER_DEG = 22;
+
+function mercatorDeg(lat) {
+  return (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI;
+}
+
+const TOP_MERCATOR = mercatorDeg(67);
+
 function projectAtlas(lat, lon) {
-  const minLon = -24.5;
-  const maxLon = 37.0;
-  const minLat = 27.2;
-  const maxLat = 66.2;
-
-  const clampedLon = Math.max(minLon, Math.min(maxLon, lon));
-  const clampedLat = Math.max(minLat, Math.min(maxLat, lat));
-
-  const x = 45 + ((clampedLon - minLon) / (maxLon - minLon)) * 1350;
-  const y = 785 - ((clampedLat - minLat) / (maxLat - minLat)) * 740;
+  const x = (lon + 25) * UNITS_PER_DEG;
+  const y = (TOP_MERCATOR - mercatorDeg(lat)) * UNITS_PER_DEG;
   return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
 }
 
-function polygonToSvgPath(coords) {
-  return (
-    coords
-      .map(([lon, lat], idx) => {
-        const pt = projectAtlas(lat, lon);
-        return `${idx === 0 ? 'M' : 'L'} ${pt.x} ${pt.y}`;
-      })
-      .join(' ') + ' Z'
-  );
+function lineToSvgPath(coords) {
+  return coords
+    .map(([lon, lat], idx) => {
+      const pt = projectAtlas(lat, lon);
+      return `${idx === 0 ? 'M' : 'L'}${pt.x} ${pt.y}`;
+    })
+    .join('');
 }
+
+// Obrisi kopnega in državne meje (Natural Earth 1:50m, glej scripts/build-map-geometry.mjs)
+const LAND_PATH = mapGeometry.land.map((ring) => `${lineToSvgPath(ring)}Z`).join('');
+const BORDERS_PATH = mapGeometry.borders.map(lineToSvgPath).join('');
+
+// Stalen element, da ga React med premikanjem zemljevida ne primerja znova
+const LANDMASS = (
+  <g strokeLinejoin="round">
+    <path
+      d={LAND_PATH}
+      fill="none"
+      stroke="#6E879B"
+      strokeOpacity="0.16"
+      strokeWidth="5"
+      vectorEffect="non-scaling-stroke"
+    />
+    <path
+      d={LAND_PATH}
+      fill="#F8F3E8"
+      fillRule="evenodd"
+      stroke="#B5A88F"
+      strokeWidth="0.9"
+      vectorEffect="non-scaling-stroke"
+    />
+    <path
+      d={BORDERS_PATH}
+      fill="none"
+      stroke="#CFC3AC"
+      strokeWidth="0.8"
+      vectorEffect="non-scaling-stroke"
+    />
+  </g>
+);
 
 function buildEditorialArc(x1, y1, x2, y2) {
   const mx = (x1 + x2) / 2;
@@ -173,14 +152,15 @@ export default function EditorialFlightMap({
   onToggleExpand
 }) {
   const [hoveredDestCode, setHoveredDestCode] = useState(null);
-  const [regionId, setRegionId] = useState('europe');
-
-  const activeRegion = VIEW_REGIONS.find((r) => r.id === regionId) || VIEW_REGIONS[0];
-
-  const landmassPaths = useMemo(
-    () => EUROPE_GEO_POLYGONS.map((poly) => polygonToSvgPath(poly)),
-    []
-  );
+  const [regionId, setRegionId] = useState('fit');
+  const [manualView, setManualView] = useState(null);
+  const [canvasSize, setCanvasSize] = useState({ w: 1000, h: 560 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [mapActive, setMapActive] = useState(false);
+  const svgRef = useRef(null);
+  const vbRef = useRef(null);
+  const dragRef = useRef(null);
+  const mapActiveRef = useRef(false);
 
   // Združi lete po ciljni destinaciji, da vidimo najnižjo ceno + vsa odhodna letališča, ki letijo tja
   const destinationsGroup = useMemo(() => {
@@ -216,6 +196,261 @@ export default function EditorialFlightMap({
 
   const activeFlight = activeDestEntry?.bestFlight || null;
 
+  // Spremljanje velikosti platna (oznake ostanejo enako velike ne glede na približanje)
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver((entries) => {
+      const r = entries[0]?.contentRect;
+      if (r && r.width > 0 && r.height > 0) {
+        setCanvasSize({ w: r.width, h: r.height });
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const canvasAspect = canvasSize.w / canvasSize.h;
+
+  // Samodejno prileganje vsem destinacijam + 7 odhodnim letališčem
+  const autoFitView = useMemo(() => {
+    const pts = destinationsGroup.map(({ bestFlight }) =>
+      projectAtlas(bestFlight.destLat, bestFlight.destLon)
+    );
+    ORIGIN_AIRPORTS.forEach((ap) => {
+      if (ap.code !== 'ALL') pts.push(projectAtlas(ap.lat, ap.lon));
+    });
+    return fitViewToPoints(pts, canvasAspect, 36, 110);
+  }, [destinationsGroup, canvasAspect]);
+
+  const presetView = useMemo(() => {
+    const reg = VIEW_REGIONS.find((r) => r.id === regionId);
+    if (!reg || !reg.bounds) return autoFitView;
+    const b = reg.bounds;
+    return fitViewToPoints(
+      [projectAtlas(b.maxLat, b.minLon), projectAtlas(b.minLat, b.maxLon)],
+      canvasAspect,
+      0,
+      0
+    );
+  }, [regionId, autoFitView, canvasAspect]);
+
+  const vb = manualView || presetView;
+  // število SVG enot na 1 zaslonski piksel
+  const pxScale = Math.max(vb.w / canvasSize.w, vb.h / canvasSize.h);
+
+  useEffect(() => {
+    vbRef.current = vb;
+  });
+
+  const selectRegion = (id) => {
+    setRegionId(id);
+    setManualView(null);
+  };
+
+  const zoomBy = useCallback((factor) => {
+    const cur = vbRef.current;
+    if (!cur) return;
+    const nw = Math.min(MAX_VIEW_W, Math.max(MIN_VIEW_W, cur.w * factor));
+    const f = nw / cur.w;
+    const cx = cur.x + cur.w / 2;
+    const cy = cur.y + cur.h / 2;
+    setManualView({ x: cx - (cur.w * f) / 2, y: cy - (cur.h * f) / 2, w: cur.w * f, h: cur.h * f });
+  }, []);
+
+  // Približevanje s koleščkom (ko je zemljevid aktiven ali s Ctrl/⌘)
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return undefined;
+    const onWheel = (e) => {
+      if (!mapActiveRef.current && !e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const cur = vbRef.current;
+      if (!cur) return;
+      const rect = el.getBoundingClientRect();
+      const scale = Math.max(cur.w / rect.width, cur.h / rect.height);
+      const offX = (rect.width - cur.w / scale) / 2;
+      const offY = (rect.height - cur.h / scale) / 2;
+      const px = cur.x + (e.clientX - rect.left - offX) * scale;
+      const py = cur.y + (e.clientY - rect.top - offY) * scale;
+      const factor = e.deltaY > 0 ? 1.18 : 1 / 1.18;
+      const nw = Math.min(MAX_VIEW_W, Math.max(MIN_VIEW_W, cur.w * factor));
+      const f = nw / cur.w;
+      setManualView({
+        x: px - (px - cur.x) * f,
+        y: py - (py - cur.y) * f,
+        w: cur.w * f,
+        h: cur.h * f
+      });
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+
+  const handlePointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    mapActiveRef.current = true;
+    setMapActive(true);
+    dragRef.current = {
+      sx: e.clientX,
+      sy: e.clientY,
+      start: vbRef.current || vb,
+      moved: false,
+      id: e.pointerId
+    };
+  };
+
+  const handlePointerMove = (e) => {
+    const d = dragRef.current;
+    if (!d) return;
+    const dx = e.clientX - d.sx;
+    const dy = e.clientY - d.sy;
+    if (!d.moved) {
+      if (Math.hypot(dx, dy) < 4) return;
+      d.moved = true;
+      setIsDragging(true);
+      try {
+        e.currentTarget.setPointerCapture(d.id);
+      } catch {
+        // brskalnik ne podpira zajema kazalca
+      }
+    }
+    const rect = svgRef.current.getBoundingClientRect();
+    const scale = Math.max(d.start.w / rect.width, d.start.h / rect.height);
+    setManualView({ ...d.start, x: d.start.x - dx * scale, y: d.start.y - dy * scale });
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current = null;
+    setIsDragging(false);
+  };
+
+  // Pametna razporeditev oznak brez prekrivanja (najcenejše in izbrana imajo prednost)
+  const labelLayout = useMemo(() => {
+    const k = pxScale;
+    const layout = new Map();
+    const obstacles = [];
+    const dotR = 6 * k;
+    destinationsGroup.forEach(({ bestFlight }) => {
+      const p = projectAtlas(bestFlight.destLat, bestFlight.destLon);
+      obstacles.push({ x: p.x - dotR, y: p.y - dotR, w: dotR * 2, h: dotR * 2 });
+    });
+    ORIGIN_AIRPORTS.forEach((ap) => {
+      if (ap.code === 'ALL') return;
+      const p = projectAtlas(ap.lat, ap.lon);
+      const codeRoom = k < 0.6 ? 26 * k : 0;
+      obstacles.push({ x: p.x - dotR, y: p.y - dotR, w: dotR * 2 + codeRoom, h: dotR * 2 });
+    });
+
+    const ordered = [...destinationsGroup].sort(
+      (a, b) => a.bestFlight.effectivePrice - b.bestFlight.effectivePrice
+    );
+
+    const placed = [];
+    ordered.forEach(({ bestFlight }) => {
+      const code = bestFlight.destination;
+      const p = projectAtlas(bestFlight.destLat, bestFlight.destLon);
+      const text = `${shortCityName(bestFlight.cityName)} ${bestFlight.effectivePrice}€`;
+      const w = (text.length * 6.3 + 18) * k;
+      const h = 21 * k;
+      const g = 8 * k;
+      const candidates = [
+        [g, -h / 2],
+        [-g - w, -h / 2],
+        [-w / 2, -h - g],
+        [-w / 2, g],
+        [g, -h - g / 2],
+        [g, g / 2],
+        [-g - w, -h - g / 2],
+        [-g - w, g / 2]
+      ];
+      let chosen = null;
+      for (const [dx, dy] of candidates) {
+        const r = { x: p.x + dx, y: p.y + dy, w, h };
+        const inside =
+          r.x >= vb.x && r.y >= vb.y && r.x + r.w <= vb.x + vb.w && r.y + r.h <= vb.y + vb.h;
+        if (!inside) continue;
+        if (rectsOverlap(r, placed, 2 * k) || rectsOverlap(r, obstacles, 0)) continue;
+        chosen = r;
+        break;
+      }
+      if (chosen) placed.push(chosen);
+      // Skrita oznaka dobi rezervno mesto, ki se uporabi, ko je destinacija izbrana
+      const fallbackX = p.x + g + w > vb.x + vb.w ? p.x - g - w : p.x + g;
+      const rect = chosen || { x: fallbackX, y: p.y - h / 2, w, h };
+      layout.set(code, { ...rect, text, visible: Boolean(chosen) });
+    });
+    return layout;
+  }, [destinationsGroup, pxScale, vb]);
+
+  const hiddenLabelsCount = useMemo(() => {
+    let n = 0;
+    destinationsGroup.forEach(({ bestFlight }) => {
+      const p = projectAtlas(bestFlight.destLat, bestFlight.destLon);
+      const inView =
+        p.x >= vb.x && p.x <= vb.x + vb.w && p.y >= vb.y && p.y <= vb.y + vb.h;
+      if (inView && !labelLayout.get(bestFlight.destination)?.visible) n += 1;
+    });
+    return n;
+  }, [destinationsGroup, labelLayout, vb]);
+
+  const renderPin = ({ bestFlight, allRoutes }, isFocused) => {
+    const code = bestFlight.destination;
+    const pt = projectAtlas(bestFlight.destLat, bestFlight.destLon);
+    const label = labelLayout.get(code);
+    const isBargain =
+      bestFlight.dealStats.tier === 'exceptional' || bestFlight.dealStats.tier === 'good';
+    const pinFill = isFocused ? '#C85A32' : isBargain ? '#1E5E4B' : '#3D342B';
+
+    return (
+      <>
+        {isFocused && (
+          <circle cx={pt.x} cy={pt.y} r={13 * pxScale} fill="rgba(200, 90, 50, 0.22)" />
+        )}
+        {/* Nevidna večja površina za lažji klik */}
+        {!isFocused && <circle cx={pt.x} cy={pt.y} r={9 * pxScale} fill="transparent" />}
+        <circle
+          cx={pt.x}
+          cy={pt.y}
+          r={(isFocused ? 6 : 4.2) * pxScale}
+          fill={pinFill}
+          stroke="#FFFDF9"
+          strokeWidth="1.6"
+          vectorEffect="non-scaling-stroke"
+        />
+        {label && (label.visible || isFocused) && (
+          <g>
+            <rect
+              x={label.x}
+              y={label.y}
+              rx={label.h / 2}
+              width={label.w}
+              height={label.h}
+              fill={isFocused ? '#1F1A15' : '#FFFDF9'}
+              fillOpacity="0.96"
+              stroke={isFocused ? '#C85A32' : isBargain ? '#1E5E4B' : '#D5C9B3'}
+              strokeWidth={isFocused ? '1.6' : '1.1'}
+              vectorEffect="non-scaling-stroke"
+            />
+            <text
+              x={label.x + label.w / 2}
+              y={label.y + 14.2 * pxScale}
+              textAnchor="middle"
+              fontSize={10.5 * pxScale}
+              fontWeight="700"
+              fill={isFocused ? '#FFFDF9' : isBargain ? '#1E5E4B' : '#1F1A15'}
+            >
+              {label.text}
+            </text>
+          </g>
+        )}
+        <title>
+          {`${bestFlight.cityName} – ${bestFlight.effectivePrice} € (odhodna letališča: ${allRoutes.length})`}
+        </title>
+      </>
+    );
+  };
+
   return (
     <div className="relative w-full rounded-[32px] overflow-hidden border border-[#DFD4BE] bg-[#DCE8F0] shadow-[0_20px_60px_rgba(31,26,21,0.08)]">
       {/* ZGORNJA KARTOGRAFSKA VRSTICA NA ZEMLJEVIDU */}
@@ -229,7 +464,7 @@ export default function EditorialFlightMap({
               ATELJEJSKI ATLAS RELACIJ • {selectedMonthObj.label.toUpperCase()}
             </span>
             <h2 className="font-editorial text-lg sm:text-xl font-semibold text-[#1F1A15]">
-              Kam vodijo direktni leti ({destinationsGroup.length} destinacij)
+              Kam vodijo leti ({destinationsGroup.length} destinacij)
             </h2>
           </div>
         </div>
@@ -240,9 +475,9 @@ export default function EditorialFlightMap({
             <button
               key={reg.id}
               type="button"
-              onClick={() => setRegionId(reg.id)}
+              onClick={() => selectRegion(reg.id)}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
-                regionId === reg.id
+                regionId === reg.id && !manualView
                   ? 'bg-[#1F1A15] text-[#FFFDF9] shadow-xs'
                   : 'bg-[#F4EFE4] text-[#5C5042] hover:bg-[#EAE1D0]'
               }`}
@@ -269,22 +504,25 @@ export default function EditorialFlightMap({
         {/* SVG KARTOGRAFSKI ATLAS EVROPE */}
         <div className="relative lg:col-span-8 xl:col-span-9 bg-gradient-to-br from-[#D8E7F0] via-[#CEE0EC] to-[#C3D8E6]">
           <svg
-            viewBox={activeRegion.viewBox}
+            ref={svgRef}
+            viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
             className={`w-full ${
-              expanded ? 'h-[74vh]' : 'h-[54vh] sm:h-[60vh]'
-            } object-cover select-none transition-all duration-500`}
-            preserveAspectRatio="xMidYMid slice"
+              expanded ? 'h-[78vh]' : 'h-[58vh] sm:h-[66vh]'
+            } select-none touch-pan-y ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+            preserveAspectRatio="xMidYMid meet"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onMouseLeave={() => {
+              mapActiveRef.current = false;
+              setMapActive(false);
+            }}
           >
-            <defs>
-              <filter id="landShadow" x="-5%" y="-5%" width="110%" height="110%">
-                <feDropShadow dx="0" dy="3" stdDeviation="4" floodColor="#6E879B" floodOpacity="0.22" />
-              </filter>
-            </defs>
-
             {/* Nežna kartografska mreža poldnevnikov in vzporednikov */}
-            {[-10, 0, 10, 20, 30].map((lon) => {
-              const top = projectAtlas(62, lon);
-              const bot = projectAtlas(34, lon);
+            {[-40, -30, -20, -10, 0, 10, 20, 30, 40, 50, 60, 70].map((lon) => {
+              const top = projectAtlas(76, lon);
+              const bot = projectAtlas(5, lon);
               return (
                 <line
                   key={`lon-${lon}`}
@@ -294,13 +532,14 @@ export default function EditorialFlightMap({
                   y2={bot.y}
                   stroke="#B2C9D9"
                   strokeWidth="0.9"
+                  vectorEffect="non-scaling-stroke"
                   strokeDasharray="4 6"
                 />
               );
             })}
-            {[38, 45, 52, 59].map((lat) => {
-              const left = projectAtlas(lat, -12);
-              const right = projectAtlas(lat, 36);
+            {[10, 20, 30, 40, 50, 60, 70].map((lat) => {
+              const left = projectAtlas(lat, -60);
+              const right = projectAtlas(lat, 85);
               return (
                 <line
                   key={`lat-${lat}`}
@@ -310,24 +549,14 @@ export default function EditorialFlightMap({
                   y2={right.y}
                   stroke="#B2C9D9"
                   strokeWidth="0.9"
+                  vectorEffect="non-scaling-stroke"
                   strokeDasharray="4 6"
                 />
               );
             })}
 
             {/* Kopno Evrope v toplem pergamentnem odtenku */}
-            <g filter="url(#landShadow)">
-              {landmassPaths.map((d, idx) => (
-                <path
-                  key={idx}
-                  d={d}
-                  fill="#F8F3E8"
-                  stroke="#C5B9A2"
-                  strokeWidth="1.4"
-                  strokeLinejoin="round"
-                />
-              ))}
-            </g>
+            {LANDMASS}
 
             {/* VSE AKTIVNE SMERI LETOV (KRIVULJE) */}
             <g>
@@ -359,7 +588,8 @@ export default function EditorialFlightMap({
                       fill="none"
                       stroke={strokeColor}
                       strokeOpacity={isFocused ? 0.92 : 0.34}
-                      strokeWidth={isFocused ? 2.6 : 1.35}
+                      strokeWidth={isFocused ? 2.6 : 1.3}
+                      vectorEffect="non-scaling-stroke"
                       className={isFocused ? 'animate-dash-flow' : ''}
                     />
                   );
@@ -384,16 +614,17 @@ export default function EditorialFlightMap({
                     <circle
                       cx={pt.x}
                       cy={pt.y}
-                      r="10"
+                      r={10 * pxScale}
                       fill="rgba(200, 90, 50, 0.18)"
                       stroke="#C85A32"
                       strokeWidth="1.2"
+                      vectorEffect="non-scaling-stroke"
                     />
                   )}
                   <circle
                     cx={pt.x}
                     cy={pt.y}
-                    r={isSelectedOrigin ? 5.5 : 4.2}
+                    r={(isSelectedOrigin ? 5.5 : 4.2) * pxScale}
                     fill={
                       isSelectedOrigin || origin === 'ALL'
                         ? '#1F1A15'
@@ -401,13 +632,14 @@ export default function EditorialFlightMap({
                     }
                     stroke="#FFFDF9"
                     strokeWidth="1.8"
+                    vectorEffect="non-scaling-stroke"
                   />
-                  {regionId === 'alps' && (
+                  {pxScale < 0.6 && (
                     <text
-                      x={pt.x + 8}
-                      y={pt.y + 3}
-                      fontSize="9.5"
-                      fontWeight="700"
+                      x={pt.x + 8 * pxScale}
+                      y={pt.y + 3.5 * pxScale}
+                      fontSize={10 * pxScale}
+                      fontWeight="800"
                       fill="#1F1A15"
                     >
                       {ap.code}
@@ -418,86 +650,62 @@ export default function EditorialFlightMap({
             })}
 
             {/* CILJNA MESTA Z EDITORIALNIMI ZNAČKAMI CEN */}
-            {destinationsGroup.map(({ bestFlight, allRoutes }) => {
-              const pt = projectAtlas(bestFlight.destLat, bestFlight.destLon);
-              const isFocused =
-                activeFlight && activeFlight.destination === bestFlight.destination;
-              const isBargain =
-                bestFlight.dealStats.tier === 'exceptional' ||
-                bestFlight.dealStats.tier === 'good';
+            {destinationsGroup.map((entry) => (
+              <g
+                key={`dest-${entry.bestFlight.destination}`}
+                data-dest={entry.bestFlight.destination}
+                onMouseEnter={() => {
+                  if (dragRef.current?.moved) return;
+                  setHoveredDestCode(entry.bestFlight.destination);
+                  if (onSelectHeroFlight) onSelectHeroFlight(entry.bestFlight);
+                }}
+                onClick={() => onOpenHistorian(entry.bestFlight)}
+                className="cursor-pointer"
+              >
+                {renderPin(entry, false)}
+              </g>
+            ))}
 
-              const pinFill = isFocused
-                ? '#C85A32'
-                : isBargain
-                ? '#1E5E4B'
-                : '#3D342B';
-
-              const labelText = `${bestFlight.cityName.split(' ')[0]} ${bestFlight.effectivePrice}€`;
-              const pillWidth = Math.max(66, labelText.length * 6.4 + 14);
-
-              return (
-                <g
-                  key={`dest-${bestFlight.destination}`}
-                  onMouseEnter={() => {
-                    setHoveredDestCode(bestFlight.destination);
-                    if (onSelectHeroFlight) onSelectHeroFlight(bestFlight);
-                  }}
-                  onClick={() => onOpenHistorian(bestFlight)}
-                  className="cursor-pointer"
-                >
-                  {isFocused && (
-                    <circle
-                      cx={pt.x}
-                      cy={pt.y}
-                      r="14"
-                      fill="rgba(200, 90, 50, 0.22)"
-                    />
-                  )}
-                  <circle
-                    cx={pt.x}
-                    cy={pt.y}
-                    r={isFocused ? 6.5 : 4.8}
-                    fill={pinFill}
-                    stroke="#FFFDF9"
-                    strokeWidth="2"
-                  />
-
-                  {/* Kartografska etiketa mesta in cene */}
-                  <g transform={`translate(${pt.x + 8}, ${pt.y - 12})`}>
-                    <rect
-                      x="0"
-                      y="0"
-                      rx="11"
-                      width={pillWidth}
-                      height="22"
-                      fill={isFocused ? '#1F1A15' : '#FFFDF9'}
-                      fillOpacity={isFocused ? 0.96 : 0.94}
-                      stroke={isFocused ? '#C85A32' : isBargain ? '#1E5E4B' : '#D5C9B3'}
-                      strokeWidth={isFocused ? '1.6' : '1.1'}
-                    />
-                    <text
-                      x={pillWidth / 2}
-                      y="14.5"
-                      textAnchor="middle"
-                      fontSize="10.5"
-                      fontWeight="700"
-                      fontFamily="Plus Jakarta Sans, sans-serif"
-                      fill={isFocused ? '#FFFDF9' : isBargain ? '#1E5E4B' : '#1F1A15'}
-                    >
-                      {labelText}
-                    </text>
-                    {allRoutes.length > 1 && isFocused && (
-                      <title>{`${allRoutes.length} odhodna letališča letijo v ${bestFlight.cityName}`}</title>
-                    )}
-                  </g>
-                </g>
-              );
-            })}
+            {/* Izbrana destinacija je vedno narisana na vrhu */}
+            {activeDestEntry && (
+              <g className="pointer-events-none">{renderPin(activeDestEntry, true)}</g>
+            )}
           </svg>
 
-          {/* Spodnja legenda na zemljevidu */}
-          <div className="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-            <div className="pointer-events-auto inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-full bg-[#FFFDF9]/92 backdrop-blur-md border border-[#E2D8C3] text-[11px] text-[#4A4035] shadow-sm">
+          {/* Gumbi za povečavo */}
+          <div className="absolute top-3.5 right-3.5 flex flex-col rounded-2xl overflow-hidden bg-[#FFFDF9]/95 border border-[#E2D8C3] shadow-sm">
+            <button
+              type="button"
+              onClick={() => zoomBy(1 / 1.5)}
+              aria-label="Približaj"
+              title="Približaj"
+              className="w-9 h-9 flex items-center justify-center text-[#1F1A15] hover:bg-[#F4EFE4] transition"
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => zoomBy(1.5)}
+              aria-label="Oddalji"
+              title="Oddalji"
+              className="w-9 h-9 flex items-center justify-center text-[#1F1A15] hover:bg-[#F4EFE4] transition border-t border-[#E2D8C3]"
+            >
+              <Minus className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => selectRegion('fit')}
+              aria-label="Pokaži vse destinacije"
+              title="Pokaži vse destinacije"
+              className="w-9 h-9 flex items-center justify-center text-[#1F1A15] hover:bg-[#F4EFE4] transition border-t border-[#E2D8C3]"
+            >
+              <LocateFixed className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Legenda pod zemljevidom, da ne prekriva destinacij */}
+          <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 rounded-2xl bg-[#FFFDF9]/92 backdrop-blur-md border border-[#E2D8C3] text-[11px] text-[#4A4035] shadow-sm">
               <span className="inline-flex items-center gap-1.5 font-semibold">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#1F1A15]" />7 odhodnih letališč (klikni za filter)
               </span>
@@ -510,6 +718,10 @@ export default function EditorialFlightMap({
                 Izbrana smer
               </span>
             </div>
+            <span className="text-[11px] text-[#4A4035]">
+              {hiddenLabelsCount > 0 && `Skritih oznak: ${hiddenLabelsCount} – približaj za prikaz. `}
+              {!mapActive && 'Klikni zemljevid za povečavo s koleščkom.'}
+            </span>
           </div>
         </div>
 
