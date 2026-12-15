@@ -1148,7 +1148,8 @@ function mapSnapshotsToFlights(
       snap.countryTo ||
       'Evropa';
 
-    const isRyanair = snap.provider === 'RYANAIR_LIVE' || airlineNames.includes('Ryanair');
+    const isRyanair = snap.provider === 'RYANAIR_LIVE' ||
+      (snap.provider !== 'GOOGLE_FLIGHTS' && airlineNames.includes('Ryanair'));
 
     return {
       id: `live-${snap.origin}-${snap.destination}-${snap.monthKey}-${idx}`,

@@ -21,8 +21,9 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Fetch daily flight prices (Ryanair public API + optional Kiwi API)
+      - name: Fetch daily flight prices (Ryanair public API + optional SerpApi / Kiwi)
         env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           KIWI_TEQUILA_API_KEY: ${{ secrets.KIWI_TEQUILA_API_KEY }}
         run: node scripts/fetch-flights.mjs
 
