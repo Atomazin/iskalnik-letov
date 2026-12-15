@@ -63,12 +63,12 @@ git push -u origin main
 
 Delovni tok `.github/workflows/daily-flight-tracker.yml` vsako jutro ob **06:00 UTC** preveri cene za vseh 7 letališč in 12 mesecev ter posodobi `public/data/price-history.json`:
 
-Javne cene Ryanair se zbirajo brez ključa. Cene Google Flights za Ljubljano, Zagreb in Gradec dodaš s **SerpApi**:
+Javne cene Ryanair se zbirajo brez ključa. Cene Google Flights za Ljubljano, Zagreb, Trst in Gradec dodaš s **SerpApi**:
 
 1. Registriraj se na [serpapi.com](https://serpapi.com) (brezplačni paket: 250 iskanj na mesec).
 2. Ključ shrani v **Settings → Secrets and variables → Actions** kot `SERPAPI_KEY`.
 
-Vsak zagon porabi 6 iskanj, dnevni urnik torej do 186 na mesec. Ročni zagoni se prištejejo. Google vrne najcenejši termin za vikend ali en teden v naslednjih 6 mesecih.
+Vsak zagon porabi 6 iskanj, dnevni urnik torej do 186 na mesec. Ročni zagoni se prištejejo. Vikendi se preverijo vsak dan za vsa 4 letališča, enotedenski termini pa izmenično: en dan Ljubljana in Trst, drugi dan Zagreb in Gradec. Google vrne najcenejši termin v naslednjih 6 mesecih.
 
 Če imaš dostop do Kiwi Tequila, lahko dodaš še tega:
 

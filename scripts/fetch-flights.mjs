@@ -8,9 +8,22 @@ const RYANAIR_ORIGINS = ['TSF', 'VCE', 'TRS', 'ZAG', 'KLU'];
 const TARGET_YEAR = Number(process.env.TARGET_YEAR || 2027);
 const KIWI_API_KEY = process.env.KIWI_TEQUILA_API_KEY || '';
 const SERPAPI_KEY = (process.env.SERPAPI_KEY || '').trim();
-// Brezplačni paket ima 250 iskanj na mesec: 3 letališča x 2 trajanji = 6 na dan (do 186 na mesec)
-const SERPAPI_ORIGINS = ['LJU', 'ZAG', 'GRZ'];
-const SERPAPI_DURATIONS = ['1', '2']; // 1 = vikend, 2 = en teden
+// Brezplačni paket ima 250 iskanj na mesec. Vikendi se iščejo vsak dan za vsa 4 letališča,
+// enotedenski termini pa izmenično po dve letališči: 6 iskanj na dan (do 186 na mesec).
+const SERPAPI_WEEKEND_ORIGINS = ['LJU', 'ZAG', 'TRS', 'GRZ'];
+const SERPAPI_WEEK_ROTATION = [
+  ['LJU', 'TRS'],
+  ['ZAG', 'GRZ']
+];
+
+function getSerpApiPlan(todayIso) {
+  const dayNumber = Math.floor(Date.parse(todayIso) / 86400000);
+  const weekOrigins = SERPAPI_WEEK_ROTATION[dayNumber % SERPAPI_WEEK_ROTATION.length];
+  return [
+    ...SERPAPI_WEEKEND_ORIGINS.map((origin) => ({ origin, travelDuration: '1', label: 'vikend' })),
+    ...weekOrigins.map((origin) => ({ origin, travelDuration: '2', label: 'en teden' }))
+  ];
+}
 // Google včasih vrne kodo mesta namesto letališča
 const AIRPORT_ALIASES = { QKL: 'CGN' };
 const PUBLIC_OUTPUT_PATH = path.resolve(process.cwd(), 'public/data/price-history.json');
@@ -423,24 +436,22 @@ async function main() {
   // C) Google Flights prek SerpApi (če je nastavljen SERPAPI_KEY)
   let serpApiCount = 0;
   if (SERPAPI_KEY) {
-    console.log(`Zajemam Google Flights cene za ${SERPAPI_ORIGINS.join(', ')}...`);
+    console.log(`Zajemam Google Flights cene za ${SERPAPI_WEEKEND_ORIGINS.join(', ')}...`);
     const knownDestinations = await loadKnownDestinations();
-    serpLoop: for (const origin of SERPAPI_ORIGINS) {
-      for (const travelDuration of SERPAPI_DURATIONS) {
-        try {
-          const items = await fetchSerpApiExplore(
-            origin,
-            travelDuration,
-            todayIso,
-            knownDestinations
-          );
-          items.forEach(upsertToday);
-          serpApiCount += items.length;
-          console.log(`  ${origin} (trajanje ${travelDuration}): ${items.length} ponudb`);
-        } catch (err) {
-          console.warn(`SerpApi opozorilo [${origin}]:`, err.message);
-          if (err.shouldStop) break serpLoop;
-        }
+    for (const { origin, travelDuration, label } of getSerpApiPlan(todayIso)) {
+      try {
+        const items = await fetchSerpApiExplore(
+          origin,
+          travelDuration,
+          todayIso,
+          knownDestinations
+        );
+        items.forEach(upsertToday);
+        serpApiCount += items.length;
+        console.log(`  ${origin} (${label}): ${items.length} ponudb`);
+      } catch (err) {
+        console.warn(`SerpApi opozorilo [${origin}, ${label}]:`, err.message);
+        if (err.shouldStop) break;
       }
     }
   } else {
