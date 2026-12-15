@@ -308,8 +308,8 @@ export default function ThemeAdriaticAtelier({ engine }) {
               <span className="text-[10px] uppercase tracking-[0.28em] text-[#F4C095] font-semibold block">
                 REGIONALNI ISKALNIK LETOV • 7 LETALIŠČ ALPE–JADRAN
               </span>
-              <span className="font-editorial text-xl sm:text-2xl tracking-tight text-white">
-                Adriatic <em className="font-normal text-[#F4C095]">Atelier</em>
+              <span className="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-white">
+                Adriatic <span className="font-medium text-[#F4C095]">Atelier</span>
               </span>
             </div>
           </div>
@@ -410,9 +410,9 @@ export default function ThemeAdriaticAtelier({ engine }) {
                   )}
                 </div>
 
-                <h1 className="font-editorial text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.04] tracking-tight text-white">
+                <h1 className="font-editorial text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.06] tracking-tight text-white">
                   {heroFlight.cityName},{' '}
-                  <em className="font-normal text-[#F4C095]">{heroFlight.countryName}</em>
+                  <span className="font-medium text-[#F4C095]">{heroFlight.countryName}</span>
                 </h1>
 
                 <p className="text-base sm:text-lg text-[#EFE7DA] max-w-2xl leading-relaxed">
@@ -483,7 +483,7 @@ export default function ThemeAdriaticAtelier({ engine }) {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className={`font-editorial italic text-base w-5 ${
+                        className={`font-editorial not-italic font-bold text-sm w-5 ${
                           active ? 'text-[#C85A32]' : 'text-[#F4C095]'
                         }`}
                       >
